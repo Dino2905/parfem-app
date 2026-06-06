@@ -19,8 +19,39 @@ public class MainController {
 
     @FXML
     public void handleXmlExport() {
-        // TODO - implementirati XML export
-        lblStatus.setText("XML export u tijeku...");
+        try {
+            hr.algebra.dao.impl.ParfemRepositoryImpl parfemRepo =
+                    new hr.algebra.dao.impl.ParfemRepositoryImpl();
+            java.util.List<hr.algebra.model.Parfem> sviParfemi = parfemRepo.findAll();
+
+            if (sviParfemi.isEmpty()) {
+                lblStatus.setText("Nema parfema za export!");
+                return;
+            }
+
+            javafx.stage.FileChooser fileChooser = new javafx.stage.FileChooser();
+            fileChooser.setTitle("Spremi XML export");
+            fileChooser.setInitialFileName("parfemi_export.xml");
+            fileChooser.getExtensionFilters().add(
+                    new javafx.stage.FileChooser.ExtensionFilter("XML datoteke", "*.xml")
+            );
+
+            javafx.stage.Stage stage = (javafx.stage.Stage) lblStatus.getScene().getWindow();
+            java.io.File file = fileChooser.showSaveDialog(stage);
+
+            if (file != null) {
+                hr.algebra.utils.XmlExportUtil.exportParfemi(
+                        sviParfemi, file.getAbsolutePath()
+                );
+                hr.algebra.utils.ActionLogger.getInstance().log(
+                        "korisnik", "XML_EXPORT",
+                        "Exportirani parfemi u: " + file.getAbsolutePath()
+                );
+                lblStatus.setText("XML export uspjesan: " + file.getAbsolutePath());
+            }
+        } catch (Exception e) {
+            lblStatus.setText("Greska pri XML exportu: " + e.getMessage());
+        }
     }
 
     @FXML
