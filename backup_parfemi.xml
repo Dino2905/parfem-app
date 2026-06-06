@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<parfemi>
+    <parfem>
+        <id>4</id>
+        <naziv>Chanel</naziv>
+        <godina>2015</godina>
+        <koncentracija>PARFUM</koncentracija>
+        <trajnost>15</trajnost>
+        <brend>Calvin Klein</brend>
+        <parfumer/>
+        <kategorija>Muski</kategorija>
+        <mirisne_note>
+            <nota>
+                <naziv>Ruza</naziv>
+                <tip>SREDNJA</tip>
+            </nota>
+            <nota>
+                <naziv>Sandalovina</naziv>
+                <tip>BAZNA</tip>
+            </nota>
+        </mirisne_note>
+    </parfem>
+    <parfem>
+        <id>5</id>
+        <naziv>Dior</naziv>
+        <godina>2011</godina>
+        <koncentracija>PARFUM</koncentracija>
+        <trajnost>2</trajnost>
+        <brend>Dior</brend>
+        <parfumer/>
+        <kategorija>Zenski</kategorija>
+        <mirisne_note>
+            <nota>
+                <naziv>Bergamot</naziv>
+                <tip>GORNJA</tip>
+            </nota>
+            <nota>
+                <naziv>Limun</naziv>
+                <tip>GORNJA</tip>
+            </nota>
+        </mirisne_note>
+    </parfem>
+</parfemi>

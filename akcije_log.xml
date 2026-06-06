@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<akcije>
+        
+    <akcija>
+                
+        <vrijeme>2026-06-06 02:36:42</vrijeme>
+                
+        <korisnik>admin</korisnik>
+                
+        <naziv>PRIJAVA</naziv>
+                
+        <detalji>Korisnik se prijavio u aplikaciju</detalji>
+            
+    </akcija>
+        
+    <akcija>
+                
+        <vrijeme>2026-06-06 02:36:44</vrijeme>
+                
+        <korisnik>admin</korisnik>
+                
+        <naziv>UCITAJ_PODATKE</naziv>
+                
+        <detalji>Ucitani pocetni podaci</detalji>
+            
+    </akcija>
+        
+    <akcija>
+                
+        <vrijeme>2026-06-06 02:37:12</vrijeme>
+                
+        <korisnik>admin</korisnik>
+                
+        <naziv>XML_BACKUP</naziv>
+                
+        <detalji>Backup spremljen u: backup_parfemi.xml</detalji>
+            
+    </akcija>
+        
+    <akcija>
+                
+        <vrijeme>2026-06-06 02:38:21</vrijeme>
+                
+        <korisnik>admin</korisnik>
+                
+        <naziv>OBRISI_SVE</naziv>
+                
+        <detalji>Obrisani svi podaci iz baze</detalji>
+            
+    </akcija>
+        
+    <akcija>
+                
+        <vrijeme>2026-06-06 02:38:22</vrijeme>
+                
+        <korisnik>admin</korisnik>
+                
+        <naziv>UCITAJ_PODATKE</naziv>
+                
+        <detalji>Ucitani pocetni podaci</detalji>
+            
+    </akcija>
+    
+    <akcija>
+        <vrijeme>2026-06-06 02:46:09</vrijeme>
+        <korisnik>admin</korisnik>
+        <naziv>PRIJAVA</naziv>
+        <detalji>Korisnik se prijavio u aplikaciju</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-06 02:46:11</vrijeme>
+        <korisnik>admin</korisnik>
+        <naziv>UCITAJ_PODATKE</naziv>
+        <detalji>Ucitani pocetni podaci</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-06 02:46:21</vrijeme>
+        <korisnik>admin</korisnik>
+        <naziv>OBRISI_SVE</naziv>
+        <detalji>Obrisani svi podaci iz baze</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-06 02:46:21</vrijeme>
+        <korisnik>admin</korisnik>
+        <naziv>UCITAJ_PODATKE</naziv>
+        <detalji>Ucitani pocetni podaci</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-06 02:47:05</vrijeme>
+        <korisnik>korisnik</korisnik>
+        <naziv>DODAJ_PARFEM</naziv>
+        <detalji>Dodan parfem: Chanel</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-06 02:47:32</vrijeme>
+        <korisnik>korisnik</korisnik>
+        <naziv>DODAJ_PARFEM</naziv>
+        <detalji>Dodan parfem: Dior</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-06 02:47:37</vrijeme>
+        <korisnik>korisnik</korisnik>
+        <naziv>DRAG_DROP_NOTA</naziv>
+        <detalji>Dodana nota ID: 12 parfemu ID: 5</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-06 02:47:38</vrijeme>
+        <korisnik>korisnik</korisnik>
+        <naziv>DRAG_DROP_NOTA</naziv>
+        <detalji>Dodana nota ID: 13 parfemu ID: 5</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-06 02:47:40</vrijeme>
+        <korisnik>korisnik</korisnik>
+        <naziv>DRAG_DROP_NOTA</naziv>
+        <detalji>Dodana nota ID: 16 parfemu ID: 4</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-06 02:47:41</vrijeme>
+        <korisnik>korisnik</korisnik>
+        <naziv>DRAG_DROP_NOTA</naziv>
+        <detalji>Dodana nota ID: 14 parfemu ID: 4</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-06 02:48:07</vrijeme>
+        <korisnik>korisnik</korisnik>
+        <naziv>XML_EXPORT</naziv>
+        <detalji>Exportirani parfemi u: C:\Users\korisnik\Desktop\parfemi_export.xml</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-06 02:48:14</vrijeme>
+        <korisnik>admin</korisnik>
+        <naziv>XML_BACKUP</naziv>
+        <detalji>Backup spremljen u: backup_parfemi.xml</detalji>
+    </akcija>
+</akcije>
