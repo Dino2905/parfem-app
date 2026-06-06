@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="hr.algebra.controller.MainController"
+            prefWidth="1000" prefHeight="700">
+
+    <!-- MENU BAR -->
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="Parfemi">
+                    <items>
+                        <MenuItem text="Pregled parfema"
+                                  onAction="#handlePregledParfema"/>
+                        <MenuItem text="Dodaj parfem"
+                                  onAction="#handleDodajParfem"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem text="XML Export"
+                                  onAction="#handleXmlExport"/>
+                    </items>
+                </Menu>
+                <Menu text="Brendovi">
+                    <items>
+                        <MenuItem text="Pregled brendova"
+                                  onAction="#handlePregledBrendova"/>
+                        <MenuItem text="Dodaj brend"
+                                  onAction="#handleDodajBrend"/>
+                    </items>
+                </Menu>
+                <Menu text="Mirisne note">
+                    <items>
+                        <MenuItem text="Pregled nota"
+                                  onAction="#handlePregledNota"/>
+                        <MenuItem text="Dodaj notu"
+                                  onAction="#handleDodajNotu"/>
+                    </items>
+                </Menu>
+                <Menu text="Parfumeri">
+                    <items>
+                        <MenuItem text="Pregled parfumera"
+                                  onAction="#handlePregledParfumera"/>
+                        <MenuItem text="Dodaj parfumera"
+                                  onAction="#handleDodajParfumera"/>
+                    </items>
+                </Menu>
+                <Menu text="Kategorije">
+                    <items>
+                        <MenuItem text="Pregled kategorija"
+                                  onAction="#handlePregledKategorija"/>
+                        <MenuItem text="Dodaj kategoriju"
+                                  onAction="#handleDodajKategoriju"/>
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <!-- GLAVNI SADRZAJ -->
+    <center>
+        <VBox alignment="CENTER" spacing="20">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="🌸 Dobrodošli u Parfem App!"
+                   style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+            <Label text="Odaberite opciju iz izbornika"
+                   style="-fx-font-size: 14;"/>
+        </VBox>
+    </center>
+
+    <!-- STATUS BAR -->
+    <bottom>
+        <Label fx:id="lblStatus"
+               style="-fx-padding: 5; -fx-background-color: #ecf0f1;">
+            <padding>
+                <Insets top="5" right="10" bottom="5" left="10"/>
+            </padding>
+        </Label>
+    </bottom>
+
+</BorderPane>

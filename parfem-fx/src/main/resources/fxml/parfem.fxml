@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="hr.algebra.controller.ParfemController"
+            prefWidth="1100" prefHeight="700">
+
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="10" left="15"/>
+            </padding>
+            <Label text="Upravljanje parfemima"
+                   style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="8">
+                <padding>
+                    <Insets top="5" right="5" bottom="5" left="5"/>
+                </padding>
+                <Label text="Naziv:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtNaziv" promptText="Naziv parfema"
+                           prefWidth="200"
+                           GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Godina:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtGodina" promptText="Godina"
+                           prefWidth="80"
+                           GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                <Label text="Koncentracija:" GridPane.columnIndex="4" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cmbKoncentracija" prefWidth="100"
+                          GridPane.columnIndex="5" GridPane.rowIndex="0"/>
+
+                <Label text="Trajnost (h):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtTrajnost" promptText="Trajnost"
+                           prefWidth="80"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Brend:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="cmbBrend" prefWidth="150"
+                          GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                <Label text="Parfumer:" GridPane.columnIndex="4" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="cmbParfumer" prefWidth="150"
+                          GridPane.columnIndex="5" GridPane.rowIndex="1"/>
+
+                <Label text="Kategorija:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <ComboBox fx:id="cmbKategorija" prefWidth="150"
+                          GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Foto path:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtFotoPath" promptText="Foto path"
+                           prefWidth="200"
+                           GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtPretraga"
+                           promptText="Pretrazi po nazivu ili brendu..."
+                           prefWidth="300"/>
+                <Button text="Pretrazi" onAction="#handlePretraga"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white;"/>
+                <Button text="Prikazi sve" onAction="#handlePrikaziSve"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Dodaj" onAction="#handleDodaj"
+                        style="-fx-background-color: #2ecc71; -fx-text-fill: white;"/>
+                <Button text="Azuriraj" onAction="#handleAzuriraj"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                <Button text="Obrisi" onAction="#handleObrisi"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+                <Button text="Ocisti" onAction="#handleOcisti"/>
+                <Button text="XML Export" onAction="#handleXmlExport"
+                        style="-fx-background-color: #9b59b6; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+            <VBox HBox.hgrow="ALWAYS" spacing="5">
+                <Label text="Parfemi:" style="-fx-font-weight: bold;"/>
+                <TableView fx:id="tblParfemi" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
+                        <TableColumn fx:id="colNaziv" text="Naziv" prefWidth="150"/>
+                        <TableColumn fx:id="colGodina" text="Godina" prefWidth="70"/>
+                        <TableColumn fx:id="colKoncentracija" text="Konc." prefWidth="60"/>
+                        <TableColumn fx:id="colTrajnost" text="Trajnost" prefWidth="70"/>
+                        <TableColumn fx:id="colBrend" text="Brend" prefWidth="120"/>
+                        <TableColumn fx:id="colKategorija" text="Kategorija" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="5" prefWidth="250">
+                <Label text="Mirisne note parfema:"
+                       style="-fx-font-weight: bold;"/>
+                <Label text="(Povuci notu na parfem za dodavanje)"
+                       style="-fx-font-size: 10; -fx-text-fill: grey;"/>
+                <ListView fx:id="lstNoteParfema" VBox.vgrow="ALWAYS"/>
+                <Button text="Ukloni odabranu notu"
+                        onAction="#handleUkloniNotu"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;"
+                        prefWidth="250"/>
+                <Label text="Sve dostupne note:"
+                       style="-fx-font-weight: bold;"/>
+                <ListView fx:id="lstSveNote" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <Label fx:id="lblStatus" style="-fx-padding: 10; -fx-text-fill: green;"/>
+    </bottom>
+
+</BorderPane>

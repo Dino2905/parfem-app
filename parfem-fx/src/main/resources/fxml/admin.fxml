@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="hr.algebra.controller.AdminController"
+      spacing="20" alignment="CENTER"
+      prefWidth="500" prefHeight="400">
+
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <Label text="Admin sucelje"
+           style="-fx-font-size: 22; -fx-font-weight: bold;"/>
+
+    <Label text="Upravljanje podacima"
+           style="-fx-font-size: 14;"/>
+
+    <VBox spacing="10" alignment="CENTER">
+        <Button text="Obrisi sve podatke iz baze"
+                onAction="#handleObrisiSve"
+                prefWidth="250"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+
+        <Button text="Ucitaj pocetne podatke"
+                onAction="#handleUcitajPodatke"
+                prefWidth="250"
+                style="-fx-background-color: #2ecc71; -fx-text-fill: white;"/>
+
+        <Button text="XML Backup baze"
+                onAction="#handleXmlBackup"
+                prefWidth="250"
+                style="-fx-background-color: #9b59b6; -fx-text-fill: white;"/>
+
+        <Button text="Upravljaj parfemima"
+                onAction="#handleUpravljajParfemima"
+                prefWidth="250"/>
+
+        <Button text="Upravljaj brendovima"
+                onAction="#handleUpravljajBrendovima"
+                prefWidth="250"/>
+
+        <Button text="Upravljaj mirisnim notama"
+                onAction="#handleUpravljajNotama"
+                prefWidth="250"/>
+
+        <Button text="Upravljaj parfumerima"
+                onAction="#handleUpravljajParfumerima"
+                prefWidth="250"/>
+
+        <Button text="Upravljaj kategorijama"
+                onAction="#handleUpravljajKategorijama"
+                prefWidth="250"/>
+    </VBox>
+
+    <Label fx:id="lblStatus" style="-fx-text-fill: green;"/>
+
+</VBox>

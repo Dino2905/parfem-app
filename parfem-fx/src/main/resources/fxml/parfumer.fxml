@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="hr.algebra.controller.ParfumerController"
+            prefWidth="900" prefHeight="600">
+
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="10" left="15"/>
+            </padding>
+            <Label text="Upravljanje parfumerima"
+                   style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtIme" promptText="Ime" prefWidth="130"/>
+                <TextField fx:id="txtPrezime" promptText="Prezime" prefWidth="130"/>
+                <TextField fx:id="txtBiografija" promptText="Biografija" prefWidth="200"/>
+                <TextField fx:id="txtFotografijaPath" promptText="Foto path" prefWidth="150"/>
+                <Button text="Dodaj" onAction="#handleDodaj"
+                        style="-fx-background-color: #2ecc71; -fx-text-fill: white;"/>
+                <Button text="Azuriraj" onAction="#handleAzuriraj"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                <Button text="Obrisi" onAction="#handleObrisi"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+                <Button text="Ocisti" onAction="#handleOcisti"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox>
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+            <TableView fx:id="tblParfumeri" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colIme" text="Ime" prefWidth="150"/>
+                    <TableColumn fx:id="colPrezime" text="Prezime" prefWidth="150"/>
+                    <TableColumn fx:id="colBiografija" text="Biografija" prefWidth="300"/>
+                    <TableColumn fx:id="colFoto" text="Foto Path" prefWidth="200"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <Label fx:id="lblStatus" style="-fx-padding: 10; -fx-text-fill: green;"/>
+    </bottom>
+
+</BorderPane>

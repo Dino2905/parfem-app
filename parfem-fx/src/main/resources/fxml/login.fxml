@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="hr.algebra.controller.LoginController"
+      spacing="15" alignment="CENTER"
+      prefWidth="400" prefHeight="300">
+
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <Label text="🌸 Parfem App" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="txtKorisnickoIme" promptText="Korisničko ime"/>
+
+    <PasswordField fx:id="txtLozinka" promptText="Lozinka"/>
+
+    <Label fx:id="lblGreska" style="-fx-text-fill: red;" text=""/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="btnPrijava" text="Prijava"
+                onAction="#handlePrijava"
+                prefWidth="120"/>
+        <Button fx:id="btnRegistracija" text="Registracija"
+                onAction="#handleRegistracija"
+                prefWidth="120"/>
+    </HBox>
+
+</VBox>
