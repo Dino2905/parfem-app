@@ -53,8 +53,10 @@
 
                 <Label text="Foto path:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
                 <TextField fx:id="txtFotoPath" promptText="Foto path"
-                           prefWidth="200"
+                           prefWidth="150"
                            GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+                <Button text="Odaberi sliku" onAction="#handleOdaberiSliku"
+                        GridPane.columnIndex="4" GridPane.rowIndex="2"/>
             </GridPane>
 
             <HBox spacing="10" alignment="CENTER_LEFT">

@@ -1,18 +1,24 @@
 package hr.algebra.utils;
 
 import hr.algebra.model.Brend;
+import hr.algebra.model.MirisNota;
+import hr.algebra.model.Parfem;
+import hr.algebra.model.enums.Koncentracija;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import java.io.InputStream;
 import java.net.URL;
-import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.List;
 
 public class JsonBrendParser {
 
-    private static final String API_URL =
-            "https://restcountries.com/v3.1/region/europe?fields=name,region";
+    private static final String RSS_URL =
+            "https://www.fragrantica.com/rss/recent-perfumes.xml";
 
     private JsonBrendParser() {}
 
@@ -20,35 +26,42 @@ public class JsonBrendParser {
         List<Brend> brendovi = new ArrayList<>();
 
         try {
-            HttpURLConnection conn = (HttpURLConnection)
-                    new URL(API_URL).openConnection();
-            conn.setRequestMethod("GET");
-            conn.setConnectTimeout(5000);
-            conn.setReadTimeout(5000);
-
-            BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(conn.getInputStream())
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            factory.setFeature(
+                    "http://apache.org/xml/features/disallow-doctype-decl", false
             );
-            StringBuilder sb = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                sb.append(line);
-            }
-            reader.close();
+            factory.setFeature(
+                    "http://xml.org/sax/features/external-general-entities", false
+            );
+            factory.setFeature(
+                    "http://xml.org/sax/features/external-parameter-entities", false
+            );
 
-            String json = sb.toString();
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            InputStream is = new URL(RSS_URL).openStream();
+            Document doc = builder.parse(is);
 
-            // Parsiraj JSON ručno — izvuci "common" nazive
-            String[] dijelovi = json.split("\"common\":\"");
-            for (int i = 1; i < dijelovi.length && brendovi.size() < 5; i++) {
-                String naziv = dijelovi[i].split("\"")[0];
-                if (!naziv.isEmpty()) {
-                    brendovi.add(new Brend(null, naziv, "Europa", ""));
+            NodeList items = doc.getElementsByTagName("item");
+
+            for (int i = 0; i < items.getLength() && brendovi.size() < 5; i++) {
+                Element item = (Element) items.item(i);
+                NodeList titleNodes = item.getElementsByTagName("title");
+                if (titleNodes.getLength() > 0) {
+                    String title = titleNodes.item(0).getTextContent().trim();
+                    // Format je "Naziv parfema by Brend"
+                    if (title.contains(" by ")) {
+                        String brend = title.split(" by ")[1].trim();
+                        // Provjeri nije li duplikat
+                        boolean postoji = brendovi.stream()
+                                .anyMatch(b -> b.getNaziv().equals(brend));
+                        if (!postoji && !brend.isEmpty()) {
+                            brendovi.add(new Brend(null, brend, "", ""));
+                        }
+                    }
                 }
             }
-
         } catch (Exception e) {
-            System.out.println("JSON parsing greska: " + e.getMessage());
+            System.out.println("RSS parsing greska: " + e.getMessage());
         }
 
         return brendovi;

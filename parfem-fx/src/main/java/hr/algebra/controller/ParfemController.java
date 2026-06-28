@@ -231,6 +231,43 @@ public class ParfemController implements Initializable {
     }
 
     @FXML
+    public void handleOdaberiSliku() {
+        javafx.stage.FileChooser fileChooser = new javafx.stage.FileChooser();
+        fileChooser.setTitle("Odaberi sliku parfema");
+        fileChooser.getExtensionFilters().addAll(
+                new javafx.stage.FileChooser.ExtensionFilter(
+                        "Slike", "*.jpg", "*.jpeg", "*.png", "*.webp"
+                )
+        );
+
+        javafx.stage.Stage stage =
+                (javafx.stage.Stage) lblStatus.getScene().getWindow();
+        java.io.File odabranaSlika = fileChooser.showOpenDialog(stage);
+
+        if (odabranaSlika != null) {
+            try {
+                java.nio.file.Path destinacija = java.nio.file.Paths.get(
+                        "parfem-fx/src/main/resources/assets/images/" +
+                                odabranaSlika.getName()
+                );
+                java.nio.file.Files.copy(
+                        odabranaSlika.toPath(),
+                        destinacija,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING
+                );
+                txtFotoPath.setText(
+                        "assets/images/" + odabranaSlika.getName()
+                );
+                lblStatus.setStyle("-fx-text-fill: green;");
+                lblStatus.setText("Slika odabrana: " + odabranaSlika.getName());
+            } catch (Exception e) {
+                lblStatus.setStyle("-fx-text-fill: red;");
+                lblStatus.setText("Greska pri kopiranju slike: " + e.getMessage());
+            }
+        }
+    }
+
+    @FXML
     public void handleAzuriraj() {
         Parfem selected = tblParfemi.getSelectionModel().getSelectedItem();
         if (selected == null) {
@@ -271,6 +308,17 @@ public class ParfemController implements Initializable {
         alert.setContentText("Zelite li obrisati parfem: " + selected.getNaziv() + "?");
         alert.showAndWait().ifPresent(btn -> {
             if (btn == ButtonType.OK) {
+
+                if (selected.getFotografijaPath() != null &&
+                        !selected.getFotografijaPath().isEmpty()) {
+                    java.io.File slika = new java.io.File(
+                            "parfem-fx/src/main/resources/" + selected.getFotografijaPath()
+                    );
+                    if (slika.exists()) {
+                        slika.delete();
+                    }
+                }
+
                 parfemRepo.delete(selected.getId());
                 logger.log("korisnik", "OBRISI_PARFEM",
                         "Obrisan parfem: " + selected.getNaziv());

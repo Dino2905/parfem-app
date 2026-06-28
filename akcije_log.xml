@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <akcije>
-                                        
+                                                    
+    
+    
+    
     
     
     
@@ -10,7 +13,10 @@
     
     
     <akcija>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -20,7 +26,10 @@
         
         
         <vrijeme>2026-06-06 02:36:42</vrijeme>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -30,7 +39,10 @@
         
         
         <korisnik>admin</korisnik>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -40,7 +52,10 @@
         
         
         <naziv>PRIJAVA</naziv>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -50,7 +65,10 @@
         
         
         <detalji>Korisnik se prijavio u aplikaciju</detalji>
-                                                                            
+                                                                                                    
+    
+    
+    
     
     
     
@@ -60,7 +78,10 @@
     
     
     </akcija>
-                                        
+                                                    
+    
+    
+    
     
     
     
@@ -70,7 +91,10 @@
     
     
     <akcija>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -80,7 +104,10 @@
         
         
         <vrijeme>2026-06-06 02:36:44</vrijeme>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -90,7 +117,10 @@
         
         
         <korisnik>admin</korisnik>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -100,7 +130,10 @@
         
         
         <naziv>UCITAJ_PODATKE</naziv>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -110,7 +143,10 @@
         
         
         <detalji>Ucitani pocetni podaci</detalji>
-                                                                            
+                                                                                                    
+    
+    
+    
     
     
     
@@ -120,7 +156,10 @@
     
     
     </akcija>
-                                        
+                                                    
+    
+    
+    
     
     
     
@@ -130,7 +169,10 @@
     
     
     <akcija>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -140,7 +182,10 @@
         
         
         <vrijeme>2026-06-06 02:37:12</vrijeme>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -150,7 +195,10 @@
         
         
         <korisnik>admin</korisnik>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -160,7 +208,10 @@
         
         
         <naziv>XML_BACKUP</naziv>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -170,7 +221,10 @@
         
         
         <detalji>Backup spremljen u: backup_parfemi.xml</detalji>
-                                                                            
+                                                                                                    
+    
+    
+    
     
     
     
@@ -180,7 +234,10 @@
     
     
     </akcija>
-                                        
+                                                    
+    
+    
+    
     
     
     
@@ -190,7 +247,10 @@
     
     
     <akcija>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -200,7 +260,10 @@
         
         
         <vrijeme>2026-06-06 02:38:21</vrijeme>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -210,7 +273,10 @@
         
         
         <korisnik>admin</korisnik>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -220,7 +286,10 @@
         
         
         <naziv>OBRISI_SVE</naziv>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -230,7 +299,10 @@
         
         
         <detalji>Obrisani svi podaci iz baze</detalji>
-                                                                            
+                                                                                                    
+    
+    
+    
     
     
     
@@ -240,7 +312,10 @@
     
     
     </akcija>
-                                        
+                                                    
+    
+    
+    
     
     
     
@@ -250,7 +325,10 @@
     
     
     <akcija>
-                                                                                
+                                                                                                        
+        
+        
+        
         
         
         
@@ -260,6 +338,1671 @@
         
         
         <vrijeme>2026-06-06 02:38:22</vrijeme>
+                                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>admin</korisnik>
+                                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>UCITAJ_PODATKE</naziv>
+                                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Ucitani pocetni podaci</detalji>
+                                                                                                    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                                
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-06 02:46:09</vrijeme>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>admin</korisnik>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>PRIJAVA</naziv>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Korisnik se prijavio u aplikaciju</detalji>
+                                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                                
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-06 02:46:11</vrijeme>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>admin</korisnik>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>UCITAJ_PODATKE</naziv>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Ucitani pocetni podaci</detalji>
+                                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                                
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-06 02:46:21</vrijeme>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>admin</korisnik>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>OBRISI_SVE</naziv>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Obrisani svi podaci iz baze</detalji>
+                                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                                
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-06 02:46:21</vrijeme>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>admin</korisnik>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>UCITAJ_PODATKE</naziv>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Ucitani pocetni podaci</detalji>
+                                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                                
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-06 02:47:05</vrijeme>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>DODAJ_PARFEM</naziv>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Dodan parfem: Chanel</detalji>
+                                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                                
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-06 02:47:32</vrijeme>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>DODAJ_PARFEM</naziv>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Dodan parfem: Dior</detalji>
+                                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                                
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-06 02:47:37</vrijeme>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>DRAG_DROP_NOTA</naziv>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Dodana nota ID: 12 parfemu ID: 5</detalji>
+                                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                                
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-06 02:47:38</vrijeme>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>DRAG_DROP_NOTA</naziv>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Dodana nota ID: 13 parfemu ID: 5</detalji>
+                                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                                
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-06 02:47:40</vrijeme>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>DRAG_DROP_NOTA</naziv>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Dodana nota ID: 16 parfemu ID: 4</detalji>
+                                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                                
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-06 02:47:41</vrijeme>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>DRAG_DROP_NOTA</naziv>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Dodana nota ID: 14 parfemu ID: 4</detalji>
+                                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                                
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-06 02:48:07</vrijeme>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>XML_EXPORT</naziv>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Exportirani parfemi u: C:\Users\korisnik\Desktop\parfemi_export.xml</detalji>
+                                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                                
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-06 02:48:14</vrijeme>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>admin</korisnik>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>XML_BACKUP</naziv>
+                                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Backup spremljen u: backup_parfemi.xml</detalji>
+                                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:05:45</vrijeme>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>admin</korisnik>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>PRIJAVA</naziv>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Korisnik se prijavio u aplikaciju</detalji>
+                                                                                    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:06:15</vrijeme>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>admin</korisnik>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>XML_BACKUP</naziv>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Backup spremljen u: backup_parfemi.xml</detalji>
+                                                                                    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:07:48</vrijeme>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_PARFEM</naziv>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Azuriran parfem: Chanel</detalji>
+                                                                                    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:08:54</vrijeme>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_PARFEM</naziv>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Azuriran parfem: Chanel</detalji>
+                                                                                    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:10:16</vrijeme>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>DODAJ_PARFEM</naziv>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Dodan parfem: Amiri</detalji>
+                                                                                    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:11:25</vrijeme>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>DODAJ_PARFUMERA</naziv>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Dodan parfumer: Matija Maric</detalji>
+                                                                                    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:11:42</vrijeme>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_PARFEM</naziv>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Azuriran parfem: Amiri</detalji>
+                                                                                    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:12:03</vrijeme>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>DRAG_DROP_NOTA</naziv>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Dodana nota ID: 12 parfemu ID: 6</detalji>
+                                                                                    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:12:04</vrijeme>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>DRAG_DROP_NOTA</naziv>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Dodana nota ID: 16 parfemu ID: 6</detalji>
+                                                                                    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:12:08</vrijeme>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>DRAG_DROP_NOTA</naziv>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Dodana nota ID: 15 parfemu ID: 6</detalji>
+                                                                                    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:12:16</vrijeme>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>DRAG_DROP_NOTA</naziv>
+                                                                                        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Dodana nota ID: 15 parfemu ID: 6</detalji>
+                                                                                    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                        
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:15:48</vrijeme>
                                                                                 
         
         
@@ -279,7 +2022,7 @@
         
         
         
-        <naziv>UCITAJ_PODATKE</naziv>
+        <naziv>PRIJAVA</naziv>
                                                                                 
         
         
@@ -289,7 +2032,67 @@
         
         
         
-        <detalji>Ucitani pocetni podaci</detalji>
+        <detalji>Korisnik se prijavio u aplikaciju</detalji>
+                                                                            
+    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                        
+    
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:15:58</vrijeme>
+                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_PARFEM</naziv>
+                                                                                
+        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Azuriran parfem: Amiri</detalji>
                                                                             
     
     
@@ -318,1408 +2121,1270 @@
         
         
         
-        <vrijeme>2026-06-06 02:46:09</vrijeme>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <korisnik>admin</korisnik>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <naziv>PRIJAVA</naziv>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <detalji>Korisnik se prijavio u aplikaciju</detalji>
-                                                                    
-    
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                    
-    
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-06 02:46:11</vrijeme>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <korisnik>admin</korisnik>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <naziv>UCITAJ_PODATKE</naziv>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <detalji>Ucitani pocetni podaci</detalji>
-                                                                    
-    
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                    
-    
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-06 02:46:21</vrijeme>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <korisnik>admin</korisnik>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <naziv>OBRISI_SVE</naziv>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <detalji>Obrisani svi podaci iz baze</detalji>
-                                                                    
-    
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                    
-    
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-06 02:46:21</vrijeme>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <korisnik>admin</korisnik>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <naziv>UCITAJ_PODATKE</naziv>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <detalji>Ucitani pocetni podaci</detalji>
-                                                                    
-    
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                    
-    
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-06 02:47:05</vrijeme>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <naziv>DODAJ_PARFEM</naziv>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <detalji>Dodan parfem: Chanel</detalji>
-                                                                    
-    
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                    
-    
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-06 02:47:32</vrijeme>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <naziv>DODAJ_PARFEM</naziv>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <detalji>Dodan parfem: Dior</detalji>
-                                                                    
-    
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                    
-    
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-06 02:47:37</vrijeme>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <naziv>DRAG_DROP_NOTA</naziv>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <detalji>Dodana nota ID: 12 parfemu ID: 5</detalji>
-                                                                    
-    
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                    
-    
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-06 02:47:38</vrijeme>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <naziv>DRAG_DROP_NOTA</naziv>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <detalji>Dodana nota ID: 13 parfemu ID: 5</detalji>
-                                                                    
-    
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                    
-    
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-06 02:47:40</vrijeme>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <naziv>DRAG_DROP_NOTA</naziv>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <detalji>Dodana nota ID: 16 parfemu ID: 4</detalji>
-                                                                    
-    
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                    
-    
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-06 02:47:41</vrijeme>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <naziv>DRAG_DROP_NOTA</naziv>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <detalji>Dodana nota ID: 14 parfemu ID: 4</detalji>
-                                                                    
-    
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                    
-    
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-06 02:48:07</vrijeme>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <naziv>XML_EXPORT</naziv>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <detalji>Exportirani parfemi u: C:\Users\korisnik\Desktop\parfemi_export.xml</detalji>
-                                                                    
-    
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                    
-    
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-06 02:48:14</vrijeme>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <korisnik>admin</korisnik>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <naziv>XML_BACKUP</naziv>
-                                                                        
-        
-        
-        
-        
-        
-        
-        
-        <detalji>Backup spremljen u: backup_parfemi.xml</detalji>
-                                                                    
-    
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                
-    
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:05:45</vrijeme>
-                                                                
-        
-        
-        
-        
-        
-        
-        <korisnik>admin</korisnik>
-                                                                
-        
-        
-        
-        
-        
-        
-        <naziv>PRIJAVA</naziv>
-                                                                
-        
-        
-        
-        
-        
-        
-        <detalji>Korisnik se prijavio u aplikaciju</detalji>
-                                                            
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:06:15</vrijeme>
-                                                                
-        
-        
-        
-        
-        
-        
-        <korisnik>admin</korisnik>
-                                                                
-        
-        
-        
-        
-        
-        
-        <naziv>XML_BACKUP</naziv>
-                                                                
-        
-        
-        
-        
-        
-        
-        <detalji>Backup spremljen u: backup_parfemi.xml</detalji>
-                                                            
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:07:48</vrijeme>
-                                                                
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                
-        
-        
-        
-        
-        
-        
-        <naziv>AZURIRAJ_PARFEM</naziv>
-                                                                
-        
-        
-        
-        
-        
-        
-        <detalji>Azuriran parfem: Chanel</detalji>
-                                                            
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:08:54</vrijeme>
-                                                                
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                
-        
-        
-        
-        
-        
-        
-        <naziv>AZURIRAJ_PARFEM</naziv>
-                                                                
-        
-        
-        
-        
-        
-        
-        <detalji>Azuriran parfem: Chanel</detalji>
-                                                            
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:10:16</vrijeme>
-                                                                
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                
-        
-        
-        
-        
-        
-        
-        <naziv>DODAJ_PARFEM</naziv>
-                                                                
-        
-        
-        
-        
-        
-        
-        <detalji>Dodan parfem: Amiri</detalji>
-                                                            
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:11:25</vrijeme>
-                                                                
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                
-        
-        
-        
-        
-        
-        
-        <naziv>DODAJ_PARFUMERA</naziv>
-                                                                
-        
-        
-        
-        
-        
-        
-        <detalji>Dodan parfumer: Matija Maric</detalji>
-                                                            
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:11:42</vrijeme>
-                                                                
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                
-        
-        
-        
-        
-        
-        
-        <naziv>AZURIRAJ_PARFEM</naziv>
-                                                                
-        
-        
-        
-        
-        
-        
-        <detalji>Azuriran parfem: Amiri</detalji>
-                                                            
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:12:03</vrijeme>
-                                                                
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                
-        
-        
-        
-        
-        
-        
-        <naziv>DRAG_DROP_NOTA</naziv>
-                                                                
-        
-        
-        
-        
-        
-        
-        <detalji>Dodana nota ID: 12 parfemu ID: 6</detalji>
-                                                            
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:12:04</vrijeme>
-                                                                
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                
-        
-        
-        
-        
-        
-        
-        <naziv>DRAG_DROP_NOTA</naziv>
-                                                                
-        
-        
-        
-        
-        
-        
-        <detalji>Dodana nota ID: 16 parfemu ID: 6</detalji>
-                                                            
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:12:08</vrijeme>
-                                                                
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                
-        
-        
-        
-        
-        
-        
-        <naziv>DRAG_DROP_NOTA</naziv>
-                                                                
-        
-        
-        
-        
-        
-        
-        <detalji>Dodana nota ID: 15 parfemu ID: 6</detalji>
-                                                            
-    
-    
-    
-    
-    
-    
-    </akcija>
-                                
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                                
-        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:12:16</vrijeme>
-                                                                
-        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                                
-        
-        
-        
-        
-        
-        
-        <naziv>DRAG_DROP_NOTA</naziv>
-                                                                
-        
-        
-        
-        
-        
-        
-        <detalji>Dodana nota ID: 15 parfemu ID: 6</detalji>
-                                                            
-    
-    
-    
-    
-    
-    
-    </akcija>
-                            
-    
-    
-    
-    
-    
-    
-    <akcija>
-                                                        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:15:48</vrijeme>
-                                                        
-        
-        
-        
-        
-        
-        <korisnik>admin</korisnik>
-                                                        
-        
-        
-        
-        
-        
-        <naziv>PRIJAVA</naziv>
-                                                        
-        
-        
-        
-        
-        
-        <detalji>Korisnik se prijavio u aplikaciju</detalji>
-                                                    
-    
-    
-    
-    
-    
-    </akcija>
-                            
-    
-    
-    
-    
-    
-    <akcija>
-                                                        
-        
-        
-        
-        
-        
-        <vrijeme>2026-06-28 14:15:58</vrijeme>
-                                                        
-        
-        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                                        
-        
-        
-        
-        
-        
-        <naziv>AZURIRAJ_PARFEM</naziv>
-                                                        
-        
-        
-        
-        
-        
-        <detalji>Azuriran parfem: Amiri</detalji>
-                                                    
-    
-    
-    
-    
-    
-    </akcija>
-                        
-    
-    
-    
-    
-    
-    <akcija>
-                                                
-        
-        
-        
-        
         <vrijeme>2026-06-28 14:18:41</vrijeme>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <korisnik>admin</korisnik>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <naziv>PRIJAVA</naziv>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <detalji>Korisnik se prijavio u aplikaciju</detalji>
-                                            
+                                                                    
+    
+    
+    
     
     
     
     
     </akcija>
-                        
+                                    
+    
+    
+    
     
     
     
     
     <akcija>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <vrijeme>2026-06-28 14:18:47</vrijeme>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <korisnik>korisnik</korisnik>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <naziv>AZURIRAJ_PARFEM</naziv>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <detalji>Azuriran parfem: Amiri</detalji>
-                                            
+                                                                    
+    
+    
+    
     
     
     
     
     </akcija>
-                        
+                                    
+    
+    
+    
     
     
     
     
     <akcija>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <vrijeme>2026-06-28 14:18:58</vrijeme>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <korisnik>korisnik</korisnik>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <naziv>AZURIRAJ_PARFEM</naziv>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <detalji>Azuriran parfem: Amiri</detalji>
-                                            
+                                                                    
+    
+    
+    
     
     
     
     
     </akcija>
-                        
+                                    
+    
+    
+    
     
     
     
     
     <akcija>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <vrijeme>2026-06-28 14:19:10</vrijeme>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <korisnik>korisnik</korisnik>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <naziv>AZURIRAJ_PARFEM</naziv>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <detalji>Azuriran parfem: Amiri</detalji>
-                                            
+                                                                    
+    
+    
+    
     
     
     
     
     </akcija>
-                        
+                                    
+    
+    
+    
     
     
     
     
     <akcija>
-                                                
+                                                                        
+        
+        
+        
         
         
         
         
         <vrijeme>2026-06-28 14:19:14</vrijeme>
+                                                                        
+        
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                        
+        
+        
+        
+        
+        
+        
+        
+        <naziv>OBRISI_PARFEM</naziv>
+                                                                        
+        
+        
+        
+        
+        
+        
+        
+        <detalji>Obrisan parfem: Amiri</detalji>
+                                                                    
+    
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:20:26</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>admin</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>PRIJAVA</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Korisnik se prijavio u aplikaciju</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:20:45</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>DODAJ_PARFEM</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Dodan parfem: Test</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:20:50</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_PARFEM</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Azuriran parfem: Test</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:21:00</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_PARFEM</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Azuriran parfem: Test</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:21:05</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>DRAG_DROP_NOTA</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Dodana nota ID: 12 parfemu ID: 7</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:21:09</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_PARFEM</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Azuriran parfem: Test</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:21:22</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>XML_EXPORT</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Exportirani parfemi u: C:\Users\korisnik\Downloads\parfemi_export.xml</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:22:31</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>DODAJ_KATEGORIJU</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Dodana kategorija: Test</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:22:35</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_KATEGORIJU</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Azurirana kategorija: Test2</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:22:57</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_NOTU</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Azurirana nota: Bergamot</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:23:00</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_NOTU</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Azurirana nota: Bergamot</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:23:16</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_PARFUMERA</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Azuriran parfumer: Matija Maric</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:24:36</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_BREND</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Azuriran brend: Chanel</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                                
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                                
+        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:24:40</vrijeme>
+                                                                
+        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                                
+        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_BREND</naziv>
+                                                                
+        
+        
+        
+        
+        
+        
+        <detalji>Azuriran brend: Chanel</detalji>
+                                                            
+    
+    
+    
+    
+    
+    
+    </akcija>
+                            
+    
+    
+    
+    
+    
+    
+    <akcija>
+                                                        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:30:07</vrijeme>
+                                                        
+        
+        
+        
+        
+        
+        <korisnik>admin</korisnik>
+                                                        
+        
+        
+        
+        
+        
+        <naziv>PRIJAVA</naziv>
+                                                        
+        
+        
+        
+        
+        
+        <detalji>Korisnik se prijavio u aplikaciju</detalji>
+                                                    
+    
+    
+    
+    
+    
+    </akcija>
+                            
+    
+    
+    
+    
+    
+    <akcija>
+                                                        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:30:20</vrijeme>
+                                                        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_BREND</naziv>
+                                                        
+        
+        
+        
+        
+        
+        <detalji>Azuriran brend: Calvin Klein</detalji>
+                                                    
+    
+    
+    
+    
+    
+    </akcija>
+                            
+    
+    
+    
+    
+    
+    <akcija>
+                                                        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:30:25</vrijeme>
+                                                        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                        
+        
+        
+        
+        
+        
+        <naziv>AZURIRAJ_BREND</naziv>
+                                                        
+        
+        
+        
+        
+        
+        <detalji>Azuriran brend: Calvin Klein</detalji>
+                                                    
+    
+    
+    
+    
+    
+    </akcija>
+                            
+    
+    
+    
+    
+    
+    <akcija>
+                                                        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:30:29</vrijeme>
+                                                        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                        
+        
+        
+        
+        
+        
+        <naziv>DODAJ_BREND</naziv>
+                                                        
+        
+        
+        
+        
+        
+        <detalji>Dodan brend: aaaa</detalji>
+                                                    
+    
+    
+    
+    
+    
+    </akcija>
+                            
+    
+    
+    
+    
+    
+    <akcija>
+                                                        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:30:32</vrijeme>
+                                                        
+        
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                        
+        
+        
+        
+        
+        
+        <naziv>OBRISI_BREND</naziv>
+                                                        
+        
+        
+        
+        
+        
+        <detalji>Obrisan brend: aaaa</detalji>
+                                                    
+    
+    
+    
+    
+    
+    </akcija>
+                            
+    
+    
+    
+    
+    
+    <akcija>
+                                                        
+        
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:30:56</vrijeme>
+                                                        
+        
+        
+        
+        
+        
+        <korisnik>admin</korisnik>
+                                                        
+        
+        
+        
+        
+        
+        <naziv>UCITAJ_PODATKE</naziv>
+                                                        
+        
+        
+        
+        
+        
+        <detalji>Ucitani pocetni podaci</detalji>
+                                                    
+    
+    
+    
+    
+    
+    </akcija>
+                        
+    
+    
+    
+    
+    
+    <akcija>
+                                                
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:32:40</vrijeme>
+                                                
+        
+        
+        
+        
+        <korisnik>gost</korisnik>
+                                                
+        
+        
+        
+        
+        <naziv>REGISTRACIJA</naziv>
+                                                
+        
+        
+        
+        
+        <detalji>Novi korisnik registriran</detalji>
+                                            
+    
+    
+    
+    
+    </akcija>
+                        
+    
+    
+    
+    
+    <akcija>
+                                                
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:32:41</vrijeme>
+                                                
+        
+        
+        
+        
+        <korisnik>gost</korisnik>
+                                                
+        
+        
+        
+        
+        <naziv>PRIJAVA</naziv>
+                                                
+        
+        
+        
+        
+        <detalji>Korisnik se prijavio u aplikaciju</detalji>
+                                            
+    
+    
+    
+    
+    </akcija>
+                        
+    
+    
+    
+    
+    <akcija>
+                                                
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:33:03</vrijeme>
                                                 
         
         
@@ -1731,13 +3396,49 @@
         
         
         
-        <naziv>OBRISI_PARFEM</naziv>
+        <naziv>AZURIRAJ_PARFEM</naziv>
                                                 
         
         
         
         
-        <detalji>Obrisan parfem: Amiri</detalji>
+        <detalji>Azuriran parfem: Test2</detalji>
+                                            
+    
+    
+    
+    
+    </akcija>
+                        
+    
+    
+    
+    
+    <akcija>
+                                                
+        
+        
+        
+        
+        <vrijeme>2026-06-28 14:33:11</vrijeme>
+                                                
+        
+        
+        
+        
+        <korisnik>korisnik</korisnik>
+                                                
+        
+        
+        
+        
+        <naziv>AZURIRAJ_PARFEM</naziv>
+                                                
+        
+        
+        
+        
+        <detalji>Azuriran parfem: Test</detalji>
                                             
     
     
@@ -1754,7 +3455,7 @@
         
         
         
-        <vrijeme>2026-06-28 14:20:26</vrijeme>
+        <vrijeme>2026-06-28 14:59:21</vrijeme>
                                         
         
         
@@ -1769,7 +3470,7 @@
         
         
         
-        <detalji>Korisnik se prijavio u aplikaciju</detalji>
+        <detalji>Korisnik se prijavio</detalji>
                                     
     
     
@@ -1784,37 +3485,7 @@
         
         
         
-        <vrijeme>2026-06-28 14:20:45</vrijeme>
-                                        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                        
-        
-        
-        
-        <naziv>DODAJ_PARFEM</naziv>
-                                        
-        
-        
-        
-        <detalji>Dodan parfem: Test</detalji>
-                                    
-    
-    
-    
-    </akcija>
-                    
-    
-    
-    
-    <akcija>
-                                        
-        
-        
-        
-        <vrijeme>2026-06-28 14:20:50</vrijeme>
+        <vrijeme>2026-06-28 14:59:39</vrijeme>
                                         
         
         
@@ -1829,7 +3500,7 @@
         
         
         
-        <detalji>Azuriran parfem: Test</detalji>
+        <detalji>Azuriran parfem: Chanel</detalji>
                                     
     
     
@@ -1844,22 +3515,22 @@
         
         
         
-        <vrijeme>2026-06-28 14:21:00</vrijeme>
+        <vrijeme>2026-06-28 15:00:19</vrijeme>
                                         
         
         
         
-        <korisnik>korisnik</korisnik>
+        <korisnik>gost</korisnik>
                                         
         
         
         
-        <naziv>AZURIRAJ_PARFEM</naziv>
+        <naziv>PRIJAVA</naziv>
                                         
         
         
         
-        <detalji>Azuriran parfem: Test</detalji>
+        <detalji>Korisnik se prijavio</detalji>
                                     
     
     
@@ -1874,7 +3545,7 @@
         
         
         
-        <vrijeme>2026-06-28 14:21:05</vrijeme>
+        <vrijeme>2026-06-28 15:01:26</vrijeme>
                                         
         
         
@@ -1889,7 +3560,7 @@
         
         
         
-        <detalji>Dodana nota ID: 12 parfemu ID: 7</detalji>
+        <detalji>Dodana nota ID: 12 parfemu ID: 4</detalji>
                                     
     
     
@@ -1904,7 +3575,7 @@
         
         
         
-        <vrijeme>2026-06-28 14:21:09</vrijeme>
+        <vrijeme>2026-06-28 15:01:28</vrijeme>
                                         
         
         
@@ -1914,12 +3585,12 @@
         
         
         
-        <naziv>AZURIRAJ_PARFEM</naziv>
+        <naziv>DRAG_DROP_NOTA</naziv>
                                         
         
         
         
-        <detalji>Azuriran parfem: Test</detalji>
+        <detalji>Dodana nota ID: 13 parfemu ID: 4</detalji>
                                     
     
     
@@ -1934,232 +3605,22 @@
         
         
         
-        <vrijeme>2026-06-28 14:21:22</vrijeme>
+        <vrijeme>2026-06-28 15:06:59</vrijeme>
                                         
         
         
         
-        <korisnik>korisnik</korisnik>
+        <korisnik>admin</korisnik>
                                         
         
         
         
-        <naziv>XML_EXPORT</naziv>
+        <naziv>PRIJAVA</naziv>
                                         
         
         
         
-        <detalji>Exportirani parfemi u: C:\Users\korisnik\Downloads\parfemi_export.xml</detalji>
-                                    
-    
-    
-    
-    </akcija>
-                    
-    
-    
-    
-    <akcija>
-                                        
-        
-        
-        
-        <vrijeme>2026-06-28 14:22:31</vrijeme>
-                                        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                        
-        
-        
-        
-        <naziv>DODAJ_KATEGORIJU</naziv>
-                                        
-        
-        
-        
-        <detalji>Dodana kategorija: Test</detalji>
-                                    
-    
-    
-    
-    </akcija>
-                    
-    
-    
-    
-    <akcija>
-                                        
-        
-        
-        
-        <vrijeme>2026-06-28 14:22:35</vrijeme>
-                                        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                        
-        
-        
-        
-        <naziv>AZURIRAJ_KATEGORIJU</naziv>
-                                        
-        
-        
-        
-        <detalji>Azurirana kategorija: Test2</detalji>
-                                    
-    
-    
-    
-    </akcija>
-                    
-    
-    
-    
-    <akcija>
-                                        
-        
-        
-        
-        <vrijeme>2026-06-28 14:22:57</vrijeme>
-                                        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                        
-        
-        
-        
-        <naziv>AZURIRAJ_NOTU</naziv>
-                                        
-        
-        
-        
-        <detalji>Azurirana nota: Bergamot</detalji>
-                                    
-    
-    
-    
-    </akcija>
-                    
-    
-    
-    
-    <akcija>
-                                        
-        
-        
-        
-        <vrijeme>2026-06-28 14:23:00</vrijeme>
-                                        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                        
-        
-        
-        
-        <naziv>AZURIRAJ_NOTU</naziv>
-                                        
-        
-        
-        
-        <detalji>Azurirana nota: Bergamot</detalji>
-                                    
-    
-    
-    
-    </akcija>
-                    
-    
-    
-    
-    <akcija>
-                                        
-        
-        
-        
-        <vrijeme>2026-06-28 14:23:16</vrijeme>
-                                        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                        
-        
-        
-        
-        <naziv>AZURIRAJ_PARFUMERA</naziv>
-                                        
-        
-        
-        
-        <detalji>Azuriran parfumer: Matija Maric</detalji>
-                                    
-    
-    
-    
-    </akcija>
-                    
-    
-    
-    
-    <akcija>
-                                        
-        
-        
-        
-        <vrijeme>2026-06-28 14:24:36</vrijeme>
-                                        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                        
-        
-        
-        
-        <naziv>AZURIRAJ_BREND</naziv>
-                                        
-        
-        
-        
-        <detalji>Azuriran brend: Chanel</detalji>
-                                    
-    
-    
-    
-    </akcija>
-                    
-    
-    
-    
-    <akcija>
-                                        
-        
-        
-        
-        <vrijeme>2026-06-28 14:24:40</vrijeme>
-                                        
-        
-        
-        
-        <korisnik>korisnik</korisnik>
-                                        
-        
-        
-        
-        <naziv>AZURIRAJ_BREND</naziv>
-                                        
-        
-        
-        
-        <detalji>Azuriran brend: Chanel</detalji>
+        <detalji>Korisnik se prijavio</detalji>
                                     
     
     
@@ -2173,11 +3634,11 @@
                                 
         
         
-        <vrijeme>2026-06-28 14:30:07</vrijeme>
+        <vrijeme>2026-06-28 15:13:05</vrijeme>
                                 
         
         
-        <korisnik>admin</korisnik>
+        <korisnik>gost</korisnik>
                                 
         
         
@@ -2185,147 +3646,45 @@
                                 
         
         
-        <detalji>Korisnik se prijavio u aplikaciju</detalji>
+        <detalji>Korisnik se prijavio</detalji>
                             
     
     
     </akcija>
-                
+            
     
     
     <akcija>
-                                
+                        
         
-        
-        <vrijeme>2026-06-28 14:30:20</vrijeme>
-                                
-        
-        
-        <korisnik>korisnik</korisnik>
-                                
-        
-        
-        <naziv>AZURIRAJ_BREND</naziv>
-                                
-        
-        
-        <detalji>Azuriran brend: Calvin Klein</detalji>
-                            
-    
-    
-    </akcija>
-                
-    
-    
-    <akcija>
-                                
-        
-        
-        <vrijeme>2026-06-28 14:30:25</vrijeme>
-                                
-        
-        
-        <korisnik>korisnik</korisnik>
-                                
-        
-        
-        <naziv>AZURIRAJ_BREND</naziv>
-                                
-        
-        
-        <detalji>Azuriran brend: Calvin Klein</detalji>
-                            
-    
-    
-    </akcija>
-                
-    
-    
-    <akcija>
-                                
-        
-        
-        <vrijeme>2026-06-28 14:30:29</vrijeme>
-                                
-        
-        
-        <korisnik>korisnik</korisnik>
-                                
-        
-        
-        <naziv>DODAJ_BREND</naziv>
-                                
-        
-        
-        <detalji>Dodan brend: aaaa</detalji>
-                            
-    
-    
-    </akcija>
-                
-    
-    
-    <akcija>
-                                
-        
-        
-        <vrijeme>2026-06-28 14:30:32</vrijeme>
-                                
-        
-        
-        <korisnik>korisnik</korisnik>
-                                
-        
-        
-        <naziv>OBRISI_BREND</naziv>
-                                
-        
-        
-        <detalji>Obrisan brend: aaaa</detalji>
-                            
-    
-    
-    </akcija>
-                
-    
-    
-    <akcija>
-                                
-        
-        
-        <vrijeme>2026-06-28 14:30:56</vrijeme>
-                                
-        
+        <vrijeme>2026-06-28 15:29:53</vrijeme>
+                        
         
         <korisnik>admin</korisnik>
-                                
+                        
         
+        <naziv>PRIJAVA</naziv>
+                        
+        
+        <detalji>Korisnik se prijavio</detalji>
+                    
+    
+    </akcija>
+            
+    
+    <akcija>
+                        
+        
+        <vrijeme>2026-06-28 15:29:57</vrijeme>
+                        
+        
+        <korisnik>admin</korisnik>
+                        
         
         <naziv>UCITAJ_PODATKE</naziv>
-                                
-        
+                        
         
         <detalji>Ucitani pocetni podaci</detalji>
-                            
-    
-    
-    </akcija>
-            
-    
-    
-    <akcija>
-                        
-        
-        <vrijeme>2026-06-28 14:32:40</vrijeme>
-                        
-        
-        <korisnik>gost</korisnik>
-                        
-        
-        <naziv>REGISTRACIJA</naziv>
-                        
-        
-        <detalji>Novi korisnik registriran</detalji>
                     
     
     </akcija>
@@ -2334,7 +3693,43 @@
     <akcija>
                         
         
-        <vrijeme>2026-06-28 14:32:41</vrijeme>
+        <vrijeme>2026-06-28 15:30:18</vrijeme>
+                        
+        
+        <korisnik>admin</korisnik>
+                        
+        
+        <naziv>OBRISI_SVE</naziv>
+                        
+        
+        <detalji>Obrisani svi podaci</detalji>
+                    
+    
+    </akcija>
+            
+    
+    <akcija>
+                        
+        
+        <vrijeme>2026-06-28 15:30:23</vrijeme>
+                        
+        
+        <korisnik>admin</korisnik>
+                        
+        
+        <naziv>UCITAJ_PODATKE</naziv>
+                        
+        
+        <detalji>Ucitani pocetni podaci</detalji>
+                    
+    
+    </akcija>
+            
+    
+    <akcija>
+                        
+        
+        <vrijeme>2026-06-28 15:33:27</vrijeme>
                         
         
         <korisnik>gost</korisnik>
@@ -2343,7 +3738,7 @@
         <naziv>PRIJAVA</naziv>
                         
         
-        <detalji>Korisnik se prijavio u aplikaciju</detalji>
+        <detalji>Korisnik se prijavio</detalji>
                     
     
     </akcija>
@@ -2352,16 +3747,16 @@
     <akcija>
                         
         
-        <vrijeme>2026-06-28 14:33:03</vrijeme>
+        <vrijeme>2026-06-28 15:33:48</vrijeme>
                         
         
-        <korisnik>korisnik</korisnik>
+        <korisnik>admin</korisnik>
                         
         
-        <naziv>AZURIRAJ_PARFEM</naziv>
+        <naziv>PRIJAVA</naziv>
                         
         
-        <detalji>Azuriran parfem: Test2</detalji>
+        <detalji>Korisnik se prijavio</detalji>
                     
     
     </akcija>
@@ -2370,7 +3765,43 @@
     <akcija>
                         
         
-        <vrijeme>2026-06-28 14:33:11</vrijeme>
+        <vrijeme>2026-06-28 15:34:30</vrijeme>
+                        
+        
+        <korisnik>korisnik</korisnik>
+                        
+        
+        <naziv>DODAJ_PARFUMERA</naziv>
+                        
+        
+        <detalji>Dodan parfumer: Ivor Njegic</detalji>
+                    
+    
+    </akcija>
+            
+    
+    <akcija>
+                        
+        
+        <vrijeme>2026-06-28 15:34:54</vrijeme>
+                        
+        
+        <korisnik>korisnik</korisnik>
+                        
+        
+        <naziv>DODAJ_PARFEM</naziv>
+                        
+        
+        <detalji>Dodan parfem: Dior Sauvage</detalji>
+                    
+    
+    </akcija>
+            
+    
+    <akcija>
+                        
+        
+        <vrijeme>2026-06-28 15:34:57</vrijeme>
                         
         
         <korisnik>korisnik</korisnik>
@@ -2379,7 +3810,25 @@
         <naziv>AZURIRAJ_PARFEM</naziv>
                         
         
-        <detalji>Azuriran parfem: Test</detalji>
+        <detalji>Azuriran parfem: Dior Sauvage</detalji>
+                    
+    
+    </akcija>
+            
+    
+    <akcija>
+                        
+        
+        <vrijeme>2026-06-28 15:35:05</vrijeme>
+                        
+        
+        <korisnik>gost</korisnik>
+                        
+        
+        <naziv>PRIJAVA</naziv>
+                        
+        
+        <detalji>Korisnik se prijavio</detalji>
                     
     
     </akcija>
@@ -2387,7 +3836,7 @@
     
     <akcija>
                 
-        <vrijeme>2026-06-28 14:59:21</vrijeme>
+        <vrijeme>2026-06-28 15:42:59</vrijeme>
                 
         <korisnik>admin</korisnik>
                 
@@ -2399,68 +3848,44 @@
         
     <akcija>
                 
-        <vrijeme>2026-06-28 14:59:39</vrijeme>
-                
-        <korisnik>korisnik</korisnik>
-                
-        <naziv>AZURIRAJ_PARFEM</naziv>
-                
-        <detalji>Azuriran parfem: Chanel</detalji>
-            
-    </akcija>
-        
-    <akcija>
-                
-        <vrijeme>2026-06-28 15:00:19</vrijeme>
-                
-        <korisnik>gost</korisnik>
-                
-        <naziv>PRIJAVA</naziv>
-                
-        <detalji>Korisnik se prijavio</detalji>
-            
-    </akcija>
-        
-    <akcija>
-                
-        <vrijeme>2026-06-28 15:01:26</vrijeme>
-                
-        <korisnik>korisnik</korisnik>
-                
-        <naziv>DRAG_DROP_NOTA</naziv>
-                
-        <detalji>Dodana nota ID: 12 parfemu ID: 4</detalji>
-            
-    </akcija>
-        
-    <akcija>
-                
-        <vrijeme>2026-06-28 15:01:28</vrijeme>
-                
-        <korisnik>korisnik</korisnik>
-                
-        <naziv>DRAG_DROP_NOTA</naziv>
-                
-        <detalji>Dodana nota ID: 13 parfemu ID: 4</detalji>
-            
-    </akcija>
-        
-    <akcija>
-                
-        <vrijeme>2026-06-28 15:06:59</vrijeme>
+        <vrijeme>2026-06-28 15:43:05</vrijeme>
                 
         <korisnik>admin</korisnik>
                 
-        <naziv>PRIJAVA</naziv>
+        <naziv>OBRISI_SVE</naziv>
                 
-        <detalji>Korisnik se prijavio</detalji>
+        <detalji>Obrisani svi podaci</detalji>
+            
+    </akcija>
+        
+    <akcija>
+                
+        <vrijeme>2026-06-28 15:43:06</vrijeme>
+                
+        <korisnik>admin</korisnik>
+                
+        <naziv>UCITAJ_PODATKE</naziv>
+                
+        <detalji>Ucitani pocetni podaci</detalji>
             
     </akcija>
     
     <akcija>
-        <vrijeme>2026-06-28 15:13:05</vrijeme>
-        <korisnik>gost</korisnik>
+        <vrijeme>2026-06-28 15:48:40</vrijeme>
+        <korisnik>admin</korisnik>
         <naziv>PRIJAVA</naziv>
         <detalji>Korisnik se prijavio</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-28 15:49:08</vrijeme>
+        <korisnik>korisnik</korisnik>
+        <naziv>DODAJ_PARFEM</naziv>
+        <detalji>Dodan parfem: test</detalji>
+    </akcija>
+    <akcija>
+        <vrijeme>2026-06-28 15:50:11</vrijeme>
+        <korisnik>korisnik</korisnik>
+        <naziv>OBRISI_PARFEM</naziv>
+        <detalji>Obrisan parfem: test</detalji>
     </akcija>
 </akcije>
