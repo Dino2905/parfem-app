@@ -21,13 +21,13 @@
                 <TextField fx:id="txtPrezime" promptText="Prezime" prefWidth="130"/>
                 <TextField fx:id="txtBiografija" promptText="Biografija" prefWidth="200"/>
                 <TextField fx:id="txtFotografijaPath" promptText="Foto path" prefWidth="150"/>
-                <Button text="Dodaj" onAction="#handleDodaj"
+                <Button fx:id="btnDodaj" text="Dodaj" onAction="#handleDodaj"
                         style="-fx-background-color: #2ecc71; -fx-text-fill: white;"/>
-                <Button text="Azuriraj" onAction="#handleAzuriraj"
+                <Button fx:id="btnAzuriraj" text="Azuriraj" onAction="#handleAzuriraj"
                         style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
-                <Button text="Obrisi" onAction="#handleObrisi"
+                <Button fx:id="btnObrisi" text="Obrisi" onAction="#handleObrisi"
                         style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
-                <Button text="Ocisti" onAction="#handleOcisti"/>
+                <Button fx:id="btnOcisti" text="Ocisti" onAction="#handleOcisti"/>
             </HBox>
         </VBox>
     </top>

@@ -2,6 +2,9 @@ package hr.algebra.controller;
 
 import hr.algebra.dao.impl.KategorijaRepositoryImpl;
 import hr.algebra.model.Kategorija;
+import hr.algebra.model.enums.Uloga;
+import hr.algebra.utils.ActionLogger;
+import hr.algebra.utils.SceneManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -19,13 +22,15 @@ public class KategorijaController implements Initializable {
     @FXML private TableColumn<Kategorija, Integer> colId;
     @FXML private TableColumn<Kategorija, String> colNaziv;
     @FXML private Label lblStatus;
+    @FXML private Button btnDodaj;
+    @FXML private Button btnAzuriraj;
+    @FXML private Button btnObrisi;
+    @FXML private Button btnOcisti;
 
     private final KategorijaRepositoryImpl kategorijaRepo =
             new KategorijaRepositoryImpl();
+    private final ActionLogger logger = ActionLogger.getInstance();
     private ObservableList<Kategorija> kategorije;
-
-    private final hr.algebra.utils.ActionLogger logger =
-            hr.algebra.utils.ActionLogger.getInstance();
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -39,7 +44,23 @@ public class KategorijaController implements Initializable {
                     }
                 });
 
+        postaviPravaKorisnika();
         osvjeziTableView();
+    }
+
+    private void postaviPravaKorisnika() {
+        var korisnik = SceneManager.getInstance().getTrenutniKorisnik();
+        if (korisnik != null && korisnik.getUloga() == Uloga.KORISNIK) {
+            btnDodaj.setVisible(false);
+            btnDodaj.setManaged(false);
+            btnAzuriraj.setVisible(false);
+            btnAzuriraj.setManaged(false);
+            btnObrisi.setVisible(false);
+            btnObrisi.setManaged(false);
+            btnOcisti.setVisible(false);
+            btnOcisti.setManaged(false);
+            txtNaziv.setEditable(false);
+        }
     }
 
     @FXML
@@ -51,13 +72,12 @@ public class KategorijaController implements Initializable {
         }
         Kategorija kategorija = new Kategorija(null, txtNaziv.getText().trim());
         kategorijaRepo.save(kategorija);
-
-        logger.log("korisnik", "DODAJ_KATEGORIJU", "Dodana kategorija: " + kategorija.getNaziv());
-
+        logger.log("korisnik", "DODAJ_KATEGORIJU",
+                "Dodana kategorija: " + kategorija.getNaziv());
         lblStatus.setStyle("-fx-text-fill: green;");
         lblStatus.setText("Kategorija dodana uspjesno!");
         handleOcisti();
-        osvjeziTableView();
+        osvjeziTablicuDirektno();
     }
 
     @FXML
@@ -70,13 +90,12 @@ public class KategorijaController implements Initializable {
         }
         selected.setNaziv(txtNaziv.getText().trim());
         kategorijaRepo.update(selected);
-
-        logger.log("korisnik", "AZURIRAJ_KATEGORIJU", "Azurirana kategorija: " + selected.getNaziv());
-
+        logger.log("korisnik", "AZURIRAJ_KATEGORIJU",
+                "Azurirana kategorija: " + selected.getNaziv());
         lblStatus.setStyle("-fx-text-fill: green;");
         lblStatus.setText("Kategorija azurirana uspjesno!");
         handleOcisti();
-        osvjeziTableView();
+        osvjeziTablicuDirektno();
     }
 
     @FXML
@@ -94,13 +113,12 @@ public class KategorijaController implements Initializable {
         alert.showAndWait().ifPresent(btn -> {
             if (btn == ButtonType.OK) {
                 kategorijaRepo.delete(selected.getId());
-
-                logger.log("korisnik", "OBRISI_KATEGORIJU", "Obrisana kategorija: " + selected.getNaziv());
-
+                logger.log("korisnik", "OBRISI_KATEGORIJU",
+                        "Obrisana kategorija: " + selected.getNaziv());
                 lblStatus.setStyle("-fx-text-fill: green;");
                 lblStatus.setText("Kategorija obrisana!");
                 handleOcisti();
-                osvjeziTableView();
+                osvjeziTablicuDirektno();
             }
         });
     }
@@ -114,5 +132,12 @@ public class KategorijaController implements Initializable {
     private void osvjeziTableView() {
         kategorije = FXCollections.observableArrayList(kategorijaRepo.findAll());
         tblKategorije.setItems(kategorije);
+    }
+
+    private void osvjeziTablicuDirektno() {
+        kategorije = FXCollections.observableArrayList(kategorijaRepo.findAll());
+        tblKategorije.setItems(null);
+        tblKategorije.setItems(kategorije);
+        tblKategorije.refresh();
     }
 }

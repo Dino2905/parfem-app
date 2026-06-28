@@ -15,7 +15,7 @@
         <Insets top="40" right="40" bottom="40" left="40"/>
     </padding>
 
-    <Label text="🌸 Parfem App" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+    <Label text="Parfem App" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
 
     <TextField fx:id="txtKorisnickoIme" promptText="Korisničko ime"/>
 

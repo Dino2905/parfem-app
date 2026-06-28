@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class Parfem implements Comparable<Parfem> {
 
     private Integer id;
@@ -16,7 +19,7 @@ public class Parfem implements Comparable<Parfem> {
     private Brend brend;
     private Parfumer parfumer;
     private Kategorija kategorija;
-    private List<MirisNota> note = new ArrayList<>();
+    private Set<MirisNota> note = new HashSet<>();
 
     public Parfem() {}
 
@@ -62,8 +65,8 @@ public class Parfem implements Comparable<Parfem> {
     public Kategorija getKategorija() { return kategorija; }
     public void setKategorija(Kategorija k) { this.kategorija = k; }
 
-    public List<MirisNota> getNote() { return note; }
-    public void setNote(List<MirisNota> note) { this.note = note; }
+    public Set<MirisNota> getNote() { return note; }
+    public void setNote(Set<MirisNota> note) { this.note = note; }
 
     @Override
     public boolean equals(Object o) {

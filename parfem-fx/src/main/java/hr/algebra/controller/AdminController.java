@@ -1,7 +1,12 @@
 package hr.algebra.controller;
 
+import hr.algebra.dao.DatabaseConnection;
 import hr.algebra.dao.impl.*;
+import hr.algebra.model.Brend;
+import hr.algebra.model.Kategorija;
+import hr.algebra.model.MirisNota;
 import hr.algebra.utils.ActionLogger;
+import hr.algebra.utils.SceneManager;
 import hr.algebra.utils.XmlExportUtil;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -9,9 +14,19 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 
 import java.io.File;
+import java.sql.CallableStatement;
 import java.util.Optional;
 
+import java.util.List;
+
 public class AdminController {
+
+    private static final String STYLE_RED = "-fx-text-fill: red;";
+    private static final String STYLE_GREEN = "-fx-text-fill: green;";
+    private static final String TIP_GORNJA = "GORNJA";
+    private static final String TIP_SREDNJA = "SREDNJA";
+    private static final String TIP_BAZNA = "BAZNA";
+    private static final String KORISNIK_ADMIN = "admin";
 
     @FXML private Label lblStatus;
 
@@ -20,7 +35,6 @@ public class AdminController {
     private final BrendRepositoryImpl brendRepo = new BrendRepositoryImpl();
     private final KategorijaRepositoryImpl kategorijaRepo = new KategorijaRepositoryImpl();
     private final MirisNotaRepositoryImpl notaRepo = new MirisNotaRepositoryImpl();
-
 
     @FXML
     public void handleObrisiSve() {
@@ -31,16 +45,16 @@ public class AdminController {
 
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
-            try (java.sql.CallableStatement cs =
-                         hr.algebra.dao.DatabaseConnection.getInstance()
+            try (CallableStatement cs =
+                         DatabaseConnection.getInstance()
                                  .getConnection()
                                  .prepareCall("CALL obrisi_sve_podatke()")) {
                 cs.execute();
-                logger.log("admin", "OBRISI_SVE", "Obrisani svi podaci iz baze");
-                lblStatus.setStyle("-fx-text-fill: green;");
+                logger.log(KORISNIK_ADMIN, "OBRISI_SVE", "Obrisani svi podaci");
+                lblStatus.setStyle(STYLE_GREEN);
                 lblStatus.setText("Svi podaci su obrisani!");
             } catch (Exception e) {
-                lblStatus.setStyle("-fx-text-fill: red;");
+                lblStatus.setStyle(STYLE_RED);
                 lblStatus.setText("Greska pri brisanju: " + e.getMessage());
             }
         }
@@ -49,39 +63,46 @@ public class AdminController {
     @FXML
     public void handleUcitajPodatke() {
         try {
-            // Dodaj pocetne kategorije
             if (kategorijaRepo.findAll().isEmpty()) {
-                kategorijaRepo.save(new hr.algebra.model.Kategorija(null, "Muski"));
-                kategorijaRepo.save(new hr.algebra.model.Kategorija(null, "Zenski"));
-                kategorijaRepo.save(new hr.algebra.model.Kategorija(null, "Unisex"));
-                kategorijaRepo.save(new hr.algebra.model.Kategorija(null, "Nisni"));
+                kategorijaRepo.save(new Kategorija(null, "Muski"));
+                kategorijaRepo.save(new Kategorija(null, "Zenski"));
+                kategorijaRepo.save(new Kategorija(null, "Unisex"));
+                kategorijaRepo.save(new Kategorija(null, "Nisni"));
             }
 
-            // Dodaj pocetne mirisne note
             if (notaRepo.findAll().isEmpty()) {
-                notaRepo.save(new hr.algebra.model.MirisNota(null, "Bergamot", "GORNJA", "Svjez citrusni miris"));
-                notaRepo.save(new hr.algebra.model.MirisNota(null, "Limun", "GORNJA", "Lagani citrus"));
-                notaRepo.save(new hr.algebra.model.MirisNota(null, "Ruza", "SREDNJA", "Cvjetni miris ruze"));
-                notaRepo.save(new hr.algebra.model.MirisNota(null, "Jasmin", "SREDNJA", "Intenzivni cvjetni miris"));
-                notaRepo.save(new hr.algebra.model.MirisNota(null, "Sandalovina", "BAZNA", "Toplo drveni miris"));
-                notaRepo.save(new hr.algebra.model.MirisNota(null, "Mosus", "BAZNA", "Zemljani duboki miris"));
-                notaRepo.save(new hr.algebra.model.MirisNota(null, "Vanilija", "BAZNA", "Slatki topli miris"));
+                notaRepo.save(new MirisNota(null, "Bergamot", TIP_GORNJA, "Svjez citrusni miris"));
+                notaRepo.save(new MirisNota(null, "Limun", TIP_GORNJA, "Lagani citrus"));
+                notaRepo.save(new MirisNota(null, "Ruza", TIP_SREDNJA, "Cvjetni miris ruze"));
+                notaRepo.save(new MirisNota(null, "Jasmin", TIP_SREDNJA, "Intenzivni cvjetni miris"));
+                notaRepo.save(new MirisNota(null, "Sandalovina", TIP_BAZNA, "Toplo drveni miris"));
+                notaRepo.save(new MirisNota(null, "Mosus", TIP_BAZNA, "Zemljani duboki miris"));
+                notaRepo.save(new MirisNota(null, "Vanilija", TIP_BAZNA, "Slatki topli miris"));
             }
 
-            // Dodaj pocetne brendove
             if (brendRepo.findAll().isEmpty()) {
-                brendRepo.save(new hr.algebra.model.Brend(null, "Chanel", "Francuska", ""));
-                brendRepo.save(new hr.algebra.model.Brend(null, "Dior", "Francuska", ""));
-                brendRepo.save(new hr.algebra.model.Brend(null, "Gucci", "Italija", ""));
-                brendRepo.save(new hr.algebra.model.Brend(null, "Versace", "Italija", ""));
-                brendRepo.save(new hr.algebra.model.Brend(null, "Calvin Klein", "SAD", ""));
+                List<Brend> brendoviOnline =
+                        hr.algebra.utils.JsonBrendParser.dohvatiBrendoveIzOnlineIzvora();
+
+                if (!brendoviOnline.isEmpty()) {
+                    brendoviOnline.forEach(brendRepo::save);
+                    logger.log(KORISNIK_ADMIN, "UCITAJ_BRENDOVE",
+                            "Ucitano " + brendoviOnline.size() + " brendova iz online izvora");
+                } else {
+                    // Fallback ako nema interneta
+                    brendRepo.save(new Brend(null, "Chanel", "Francuska", ""));
+                    brendRepo.save(new Brend(null, "Dior", "Francuska", ""));
+                    brendRepo.save(new Brend(null, "Gucci", "Italija", ""));
+                    brendRepo.save(new Brend(null, "Versace", "Italija", ""));
+                    brendRepo.save(new Brend(null, "Calvin Klein", "SAD", ""));
+                }
             }
 
-            logger.log("admin", "UCITAJ_PODATKE", "Ucitani pocetni podaci");
-            lblStatus.setStyle("-fx-text-fill: green;");
+            logger.log(KORISNIK_ADMIN, "UCITAJ_PODATKE", "Ucitani pocetni podaci");
+            lblStatus.setStyle(STYLE_GREEN);
             lblStatus.setText("Pocetni podaci ucitani uspjesno!");
         } catch (Exception e) {
-            lblStatus.setStyle("-fx-text-fill: red;");
+            lblStatus.setStyle(STYLE_RED);
             lblStatus.setText("Greska pri ucitavanju: " + e.getMessage());
         }
     }
@@ -91,53 +112,37 @@ public class AdminController {
         try {
             String putanja = "backup_parfemi.xml";
             XmlExportUtil.exportParfemi(parfemRepo.findAll(), putanja);
-            logger.log("admin", "XML_BACKUP", "Backup spremljen u: " + putanja);
-            lblStatus.setStyle("-fx-text-fill: green;");
+            logger.log(KORISNIK_ADMIN, "XML_BACKUP", "Backup spremljen");
+            lblStatus.setStyle(STYLE_GREEN);
             lblStatus.setText("Backup spremljen: " + new File(putanja).getAbsolutePath());
         } catch (Exception e) {
-            lblStatus.setStyle("-fx-text-fill: red;");
+            lblStatus.setStyle(STYLE_RED);
             lblStatus.setText("Greska pri backupu: " + e.getMessage());
         }
     }
 
     @FXML
     public void handleUpravljajParfemima() {
-        otvoriFormu("/fxml/parfem.fxml", "Upravljanje parfemima");
+        SceneManager.getInstance().prikaziSadrzaj("/fxml/parfem.fxml");
     }
 
     @FXML
     public void handleUpravljajBrendovima() {
-        otvoriFormu("/fxml/brend.fxml", "Upravljanje brendovima");
+        SceneManager.getInstance().prikaziSadrzaj("/fxml/brend.fxml");
     }
 
     @FXML
     public void handleUpravljajNotama() {
-        otvoriFormu("/fxml/nota.fxml", "Upravljanje mirisnim notama");
+        SceneManager.getInstance().prikaziSadrzaj("/fxml/nota.fxml");
     }
 
     @FXML
     public void handleUpravljajParfumerima() {
-        otvoriFormu("/fxml/parfumer.fxml", "Upravljanje parfumerima");
+        SceneManager.getInstance().prikaziSadrzaj("/fxml/parfumer.fxml");
     }
 
     @FXML
     public void handleUpravljajKategorijama() {
-        otvoriFormu("/fxml/kategorija.fxml", "Upravljanje kategorijama");
-    }
-
-    private void otvoriFormu(String putanja, String naslov) {
-        try {
-            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
-                    getClass().getResource(putanja)
-            );
-            javafx.scene.Scene scene = new javafx.scene.Scene(loader.load());
-            javafx.stage.Stage stage = new javafx.stage.Stage();
-            stage.setTitle(naslov);
-            stage.setScene(scene);
-            stage.show();
-        } catch (Exception e) {
-            lblStatus.setStyle("-fx-text-fill: red;");
-            lblStatus.setText("Greska pri otvaranju forme: " + e.getMessage());
-        }
+        SceneManager.getInstance().prikaziSadrzaj("/fxml/kategorija.fxml");
     }
 }

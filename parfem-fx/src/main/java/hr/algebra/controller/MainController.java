@@ -1,111 +1,93 @@
 package hr.algebra.controller;
 
+import hr.algebra.model.enums.Uloga;
+import hr.algebra.utils.SceneManager;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
 
-public class MainController {
+import java.net.URL;
+import java.util.ResourceBundle;
 
+public class MainController implements Initializable {
+
+    @FXML private BorderPane mainLayout;
+    @FXML private Label lblKorisnik;
     @FXML private Label lblStatus;
+    @FXML private Button btnAdmin;
 
-    @FXML
-    public void handlePregledParfema() {
-        otvoriFormu("/fxml/parfem.fxml", "Pregled parfema");
-    }
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        SceneManager.getInstance().setMainLayout(mainLayout);
 
-    @FXML
-    public void handleDodajParfem() {
-        otvoriFormu("/fxml/parfem.fxml", "Dodaj parfem");
-    }
+        var korisnik = SceneManager.getInstance().getTrenutniKorisnik();
+        if (korisnik != null) {
+            lblKorisnik.setText("Prijavljeni: " + korisnik.getKorisnickoIme());
 
-    @FXML
-    public void handleXmlExport() {
-        try {
-            hr.algebra.dao.impl.ParfemRepositoryImpl parfemRepo =
-                    new hr.algebra.dao.impl.ParfemRepositoryImpl();
-            java.util.List<hr.algebra.model.Parfem> sviParfemi = parfemRepo.findAll();
-
-            if (sviParfemi.isEmpty()) {
-                lblStatus.setText("Nema parfema za export!");
-                return;
+            if (korisnik.getUloga() == Uloga.KORISNIK) {
+                btnAdmin.setVisible(false);
+                btnAdmin.setManaged(false);
             }
-
-            javafx.stage.FileChooser fileChooser = new javafx.stage.FileChooser();
-            fileChooser.setTitle("Spremi XML export");
-            fileChooser.setInitialFileName("parfemi_export.xml");
-            fileChooser.getExtensionFilters().add(
-                    new javafx.stage.FileChooser.ExtensionFilter("XML datoteke", "*.xml")
-            );
-
-            javafx.stage.Stage stage = (javafx.stage.Stage) lblStatus.getScene().getWindow();
-            java.io.File file = fileChooser.showSaveDialog(stage);
-
-            if (file != null) {
-                hr.algebra.utils.XmlExportUtil.exportParfemi(
-                        sviParfemi, file.getAbsolutePath()
-                );
-                hr.algebra.utils.ActionLogger.getInstance().log(
-                        "korisnik", "XML_EXPORT",
-                        "Exportirani parfemi u: " + file.getAbsolutePath()
-                );
-                lblStatus.setText("XML export uspjesan: " + file.getAbsolutePath());
-            }
-        } catch (Exception e) {
-            lblStatus.setText("Greska pri XML exportu: " + e.getMessage());
         }
+
+        SceneManager.getInstance().prikaziSadrzaj("/fxml/parfem.fxml");
     }
 
     @FXML
-    public void handlePregledBrendova() {
-        otvoriFormu("/fxml/brend.fxml", "Pregled brendova");
+    public void handleParfemi() {
+        SceneManager.getInstance().prikaziSadrzaj("/fxml/parfem.fxml");
+        lblStatus.setText("Parfemi");
     }
 
     @FXML
-    public void handleDodajBrend() {
-        otvoriFormu("/fxml/brend.fxml", "Dodaj brend");
+    public void handleBrendovi() {
+        SceneManager.getInstance().prikaziSadrzaj("/fxml/brend.fxml");
+        lblStatus.setText("Brendovi");
     }
 
     @FXML
-    public void handlePregledNota() {
-        otvoriFormu("/fxml/nota.fxml", "Pregled mirisnih nota");
+    public void handleNote() {
+        SceneManager.getInstance().prikaziSadrzaj("/fxml/nota.fxml");
+        lblStatus.setText("Mirisne note");
     }
 
     @FXML
-    public void handleDodajNotu() {
-        otvoriFormu("/fxml/nota.fxml", "Dodaj mirisnu notu");
+    public void handleParfumeri() {
+        SceneManager.getInstance().prikaziSadrzaj("/fxml/parfumer.fxml");
+        lblStatus.setText("Parfumeri");
     }
 
     @FXML
-    public void handlePregledParfumera() {
-        otvoriFormu("/fxml/parfumer.fxml", "Pregled parfumera");
+    public void handleKategorije() {
+        SceneManager.getInstance().prikaziSadrzaj("/fxml/kategorija.fxml");
+        lblStatus.setText("Kategorije");
     }
 
     @FXML
-    public void handleDodajParfumera() {
-        otvoriFormu("/fxml/parfumer.fxml", "Dodaj parfumera");
+    public void handleAdmin() {
+        SceneManager.getInstance().prikaziSadrzaj("/fxml/admin.fxml");
+        lblStatus.setText("Admin sucelje");
     }
 
     @FXML
-    public void handlePregledKategorija() {
-        otvoriFormu("/fxml/kategorija.fxml", "Pregled kategorija");
-    }
-
-    @FXML
-    public void handleDodajKategoriju() {
-        otvoriFormu("/fxml/kategorija.fxml", "Dodaj kategoriju");
-    }
-
-    private void otvoriFormu(String putanja, String naslov) {
+    public void handleOdjava() {
         try {
-            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
-                    getClass().getResource(putanja)
+            SceneManager.getInstance().setTrenutniKorisnik(null);
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/login.fxml")
             );
-            javafx.scene.Scene scene = new javafx.scene.Scene(loader.load());
-            javafx.stage.Stage stage = new javafx.stage.Stage();
-            stage.setTitle(naslov);
+            Scene scene = new Scene(loader.load(), 400, 300);
+            Stage stage = (Stage) mainLayout.getScene().getWindow();
+            stage.setTitle("Parfem App - Login");
             stage.setScene(scene);
             stage.show();
         } catch (Exception e) {
-            lblStatus.setText("Greška: " + e.getMessage());
+            lblStatus.setText("Greska pri odjavi!");
         }
     }
 }

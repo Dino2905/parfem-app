@@ -10,6 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class ParfemRepositoryImpl implements Repository<Parfem> {
 
     private final Connection conn =
@@ -135,9 +138,9 @@ public class ParfemRepositoryImpl implements Repository<Parfem> {
         }
     }
 
-    private List<MirisNota> findNoteZaParfem(Integer parfemId) throws SQLException {
-        List<MirisNota> note = new ArrayList<>();
-        String sql = "SELECT mn.* FROM mirisna_nota mn " +
+    private Set<MirisNota> findNoteZaParfem(Integer parfemId) throws SQLException {
+        Set<MirisNota> note = new HashSet<>();
+        String sql = "SELECT mn.id, mn.naziv, mn.tip, mn.opis FROM mirisna_nota mn " +
                 "JOIN parfem_nota pn ON mn.id = pn.nota_id " +
                 "WHERE pn.parfem_id = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {

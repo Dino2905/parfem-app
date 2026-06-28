@@ -2,6 +2,9 @@ package hr.algebra.controller;
 
 import hr.algebra.dao.impl.MirisNotaRepositoryImpl;
 import hr.algebra.model.MirisNota;
+import hr.algebra.model.enums.Uloga;
+import hr.algebra.utils.ActionLogger;
+import hr.algebra.utils.SceneManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -23,12 +26,14 @@ public class NotaController implements Initializable {
     @FXML private TableColumn<MirisNota, String> colTip;
     @FXML private TableColumn<MirisNota, String> colOpis;
     @FXML private Label lblStatus;
-
-    private final hr.algebra.utils.ActionLogger logger =
-            hr.algebra.utils.ActionLogger.getInstance();
+    @FXML private Button btnDodaj;
+    @FXML private Button btnAzuriraj;
+    @FXML private Button btnObrisi;
+    @FXML private Button btnOcisti;
 
     private final MirisNotaRepositoryImpl notaRepo =
             new MirisNotaRepositoryImpl();
+    private final ActionLogger logger = ActionLogger.getInstance();
     private ObservableList<MirisNota> note;
 
     @Override
@@ -51,7 +56,25 @@ public class NotaController implements Initializable {
                     }
                 });
 
+        postaviPravaKorisnika();
         osvjeziTableView();
+    }
+
+    private void postaviPravaKorisnika() {
+        var korisnik = SceneManager.getInstance().getTrenutniKorisnik();
+        if (korisnik != null && korisnik.getUloga() == Uloga.KORISNIK) {
+            btnDodaj.setVisible(false);
+            btnDodaj.setManaged(false);
+            btnAzuriraj.setVisible(false);
+            btnAzuriraj.setManaged(false);
+            btnObrisi.setVisible(false);
+            btnObrisi.setManaged(false);
+            btnOcisti.setVisible(false);
+            btnOcisti.setManaged(false);
+            txtNaziv.setEditable(false);
+            txtOpis.setEditable(false);
+            cmbTip.setDisable(true);
+        }
     }
 
     @FXML
@@ -68,13 +91,11 @@ public class NotaController implements Initializable {
                 txtOpis.getText().trim()
         );
         notaRepo.save(nota);
-
         logger.log("korisnik", "DODAJ_NOTU", "Dodana nota: " + nota.getNaziv());
-
         lblStatus.setStyle("-fx-text-fill: green;");
         lblStatus.setText("Mirisna nota dodana uspjesno!");
         handleOcisti();
-        osvjeziTableView();
+        osvjeziTablicuDirektno();
     }
 
     @FXML
@@ -89,13 +110,11 @@ public class NotaController implements Initializable {
         selected.setTip(cmbTip.getValue());
         selected.setOpis(txtOpis.getText().trim());
         notaRepo.update(selected);
-
         logger.log("korisnik", "AZURIRAJ_NOTU", "Azurirana nota: " + selected.getNaziv());
-
         lblStatus.setStyle("-fx-text-fill: green;");
         lblStatus.setText("Mirisna nota azurirana uspjesno!");
         handleOcisti();
-        osvjeziTableView();
+        osvjeziTablicuDirektno();
     }
 
     @FXML
@@ -113,13 +132,12 @@ public class NotaController implements Initializable {
         alert.showAndWait().ifPresent(btn -> {
             if (btn == ButtonType.OK) {
                 notaRepo.delete(selected.getId());
-
-                logger.log("korisnik", "OBRISI_NOTU", "Obrisana nota: " + selected.getNaziv());
-
+                logger.log("korisnik", "OBRISI_NOTU",
+                        "Obrisana nota: " + selected.getNaziv());
                 lblStatus.setStyle("-fx-text-fill: green;");
                 lblStatus.setText("Mirisna nota obrisana!");
                 handleOcisti();
-                osvjeziTableView();
+                osvjeziTablicuDirektno();
             }
         });
     }
@@ -135,5 +153,12 @@ public class NotaController implements Initializable {
     private void osvjeziTableView() {
         note = FXCollections.observableArrayList(notaRepo.findAll());
         tblNote.setItems(note);
+    }
+
+    private void osvjeziTablicuDirektno() {
+        note = FXCollections.observableArrayList(notaRepo.findAll());
+        tblNote.setItems(null);
+        tblNote.setItems(note);
+        tblNote.refresh();
     }
 }

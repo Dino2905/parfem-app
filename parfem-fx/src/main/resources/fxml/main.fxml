@@ -7,76 +7,61 @@
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="hr.algebra.controller.MainController"
-            prefWidth="1000" prefHeight="700">
+            prefWidth="1200" prefHeight="750"
+            fx:id="mainLayout">
 
-    <!-- MENU BAR -->
     <top>
-        <MenuBar>
-            <menus>
-                <Menu text="Parfemi">
-                    <items>
-                        <MenuItem text="Pregled parfema"
-                                  onAction="#handlePregledParfema"/>
-                        <MenuItem text="Dodaj parfem"
-                                  onAction="#handleDodajParfem"/>
-                        <SeparatorMenuItem/>
-                        <MenuItem text="XML Export"
-                                  onAction="#handleXmlExport"/>
-                    </items>
-                </Menu>
-                <Menu text="Brendovi">
-                    <items>
-                        <MenuItem text="Pregled brendova"
-                                  onAction="#handlePregledBrendova"/>
-                        <MenuItem text="Dodaj brend"
-                                  onAction="#handleDodajBrend"/>
-                    </items>
-                </Menu>
-                <Menu text="Mirisne note">
-                    <items>
-                        <MenuItem text="Pregled nota"
-                                  onAction="#handlePregledNota"/>
-                        <MenuItem text="Dodaj notu"
-                                  onAction="#handleDodajNotu"/>
-                    </items>
-                </Menu>
-                <Menu text="Parfumeri">
-                    <items>
-                        <MenuItem text="Pregled parfumera"
-                                  onAction="#handlePregledParfumera"/>
-                        <MenuItem text="Dodaj parfumera"
-                                  onAction="#handleDodajParfumera"/>
-                    </items>
-                </Menu>
-                <Menu text="Kategorije">
-                    <items>
-                        <MenuItem text="Pregled kategorija"
-                                  onAction="#handlePregledKategorija"/>
-                        <MenuItem text="Dodaj kategoriju"
-                                  onAction="#handleDodajKategoriju"/>
-                    </items>
-                </Menu>
-            </menus>
-        </MenuBar>
+        <VBox style="-fx-background-color: #2c3e50;">
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-background-color: #2c3e50; -fx-padding: 10 20 10 20;">
+                <Label text="🌸 Parfem App"
+                       style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblKorisnik"
+                       style="-fx-text-fill: #bdc3c7; -fx-font-size: 13;"/>
+                <Button text="Odjava" onAction="#handleOdjava"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+            </HBox>
+
+            <HBox spacing="5"
+                  style="-fx-background-color: #34495e; -fx-padding: 5 20 5 20;">
+                <Button fx:id="btnParfemi" text="Parfemi"
+                        onAction="#handleParfemi"
+                        style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+                <Button fx:id="btnBrendovi" text="Brendovi"
+                        onAction="#handleBrendovi"
+                        style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+                <Button fx:id="btnNote" text="Mirisne note"
+                        onAction="#handleNote"
+                        style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+                <Button fx:id="btnParfumeri" text="Parfumeri"
+                        onAction="#handleParfumeri"
+                        style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+                <Button fx:id="btnKategorije" text="Kategorije"
+                        onAction="#handleKategorije"
+                        style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+                <Button fx:id="btnAdmin" text="Admin"
+                        onAction="#handleAdmin"
+                        style="-fx-background-color: #e67e22; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
     </top>
 
-    <!-- GLAVNI SADRZAJ -->
     <center>
         <VBox alignment="CENTER" spacing="20">
             <padding>
-                <Insets top="20" right="20" bottom="20" left="20"/>
+                <Insets top="40"/>
             </padding>
-            <Label text="🌸 Dobrodošli u Parfem App!"
-                   style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+            <Label text="🌸 Dobrodosli u Parfem App!"
+                   style="-fx-font-size: 28; -fx-font-weight: bold;"/>
             <Label text="Odaberite opciju iz izbornika"
-                   style="-fx-font-size: 14;"/>
+                   style="-fx-font-size: 16; -fx-text-fill: grey;"/>
         </VBox>
     </center>
 
-    <!-- STATUS BAR -->
     <bottom>
         <Label fx:id="lblStatus"
-               style="-fx-padding: 5; -fx-background-color: #ecf0f1;">
+               style="-fx-padding: 8; -fx-background-color: #ecf0f1; -fx-font-size: 12;">
             <padding>
                 <Insets top="5" right="10" bottom="5" left="10"/>
             </padding>

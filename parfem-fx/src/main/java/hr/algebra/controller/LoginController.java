@@ -3,6 +3,7 @@ package hr.algebra.controller;
 import hr.algebra.dao.impl.KorisnikRepositoryImpl;
 import hr.algebra.model.Korisnik;
 import hr.algebra.model.enums.Uloga;
+import hr.algebra.utils.SceneManager;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -11,7 +12,6 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-import java.io.IOException;
 import java.util.Optional;
 
 public class LoginController {
@@ -29,7 +29,7 @@ public class LoginController {
         String lozinka = txtLozinka.getText().trim();
 
         if (korisnickoIme.isEmpty() || lozinka.isEmpty()) {
-            lblGreska.setText("Unesite korisničko ime i lozinku!");
+            lblGreska.setText("Unesite korisnicko ime i lozinku!");
             return;
         }
 
@@ -38,25 +38,28 @@ public class LoginController {
 
         if (korisnik.isEmpty() ||
                 !korisnik.get().getLozinka().equals(lozinka)) {
-            lblGreska.setText("Pogrešno korisničko ime ili lozinka!");
+            lblGreska.setText("Pogresno korisnicko ime ili lozinka!");
             return;
         }
 
         hr.algebra.utils.ActionLogger.getInstance().log(
-                korisnik.get().getKorisnickoIme(),
-                "PRIJAVA",
-                "Korisnik se prijavio u aplikaciju"
+                korisnickoIme, "PRIJAVA", "Korisnik se prijavio"
         );
 
+        SceneManager.getInstance().setTrenutniKorisnik(korisnik.get());
+
         try {
-            if (korisnik.get().getUloga() == Uloga.ADMINISTRATOR) {
-                otvoriFxml("/fxml/admin.fxml", "Admin sučelje");
-            } else {
-                otvoriFxml("/fxml/main.fxml", "Parfem App");
-            }
-            zatvoriLogin();
-        } catch (IOException e) {
-            lblGreska.setText("Greška pri otvaranju aplikacije!");
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/main.fxml")
+            );
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage) txtKorisnickoIme.getScene().getWindow();
+            stage.setTitle("Parfem App");
+            stage.setScene(scene);
+            stage.setMaximized(true);
+            stage.show();
+        } catch (Exception e) {
+            lblGreska.setText("Greska pri otvaranju aplikacije!");
         }
     }
 
@@ -66,7 +69,7 @@ public class LoginController {
         String lozinka = txtLozinka.getText().trim();
 
         if (korisnickoIme.isEmpty() || lozinka.isEmpty()) {
-            lblGreska.setText("Unesite korisničko ime i lozinku!");
+            lblGreska.setText("Unesite korisnicko ime i lozinku!");
             return;
         }
 
@@ -74,7 +77,7 @@ public class LoginController {
                 korisnikRepo.findByKorisnickoIme(korisnickoIme);
 
         if (postojeci.isPresent()) {
-            lblGreska.setText("Korisničko ime već postoji!");
+            lblGreska.setText("Korisnicko ime vec postoji!");
             return;
         }
 
@@ -82,31 +85,12 @@ public class LoginController {
                 null, korisnickoIme, lozinka, Uloga.KORISNIK
         );
         korisnikRepo.save(noviKorisnik);
-        lblGreska.setStyle("-fx-text-fill: green;");
-        lblGreska.setText("Registracija uspješna! Možete se prijaviti.");
 
         hr.algebra.utils.ActionLogger.getInstance().log(
-                korisnickoIme,
-                "REGISTRACIJA",
-                "Novi korisnik registriran"
+                korisnickoIme, "REGISTRACIJA", "Novi korisnik registriran"
         );
 
-    }
-
-    private void otvoriFxml(String putanja, String naslov)
-            throws IOException {
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource(putanja)
-        );
-        Scene scene = new Scene(loader.load());
-        Stage stage = new Stage();
-        stage.setTitle(naslov);
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    private void zatvoriLogin() {
-        Stage stage = (Stage) txtKorisnickoIme.getScene().getWindow();
-        stage.close();
+        lblGreska.setStyle("-fx-text-fill: green;");
+        lblGreska.setText("Registracija uspjesna! Mozete se prijaviti.");
     }
 }

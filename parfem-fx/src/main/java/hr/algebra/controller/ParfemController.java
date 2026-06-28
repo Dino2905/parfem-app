@@ -3,6 +3,9 @@ package hr.algebra.controller;
 import hr.algebra.dao.impl.*;
 import hr.algebra.model.*;
 import hr.algebra.model.enums.Koncentracija;
+import hr.algebra.model.enums.Uloga;
+import hr.algebra.utils.ActionLogger;
+import hr.algebra.utils.SceneManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -14,7 +17,6 @@ import javafx.scene.input.TransferMode;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
-
 
 public class ParfemController implements Initializable {
 
@@ -37,20 +39,22 @@ public class ParfemController implements Initializable {
     @FXML private ListView<MirisNota> lstNoteParfema;
     @FXML private ListView<MirisNota> lstSveNote;
     @FXML private Label lblStatus;
-
     @FXML private TextField txtPretraga;
-    private List<Parfem> sviParfemi;
+    @FXML private Button btnDodaj;
+    @FXML private Button btnAzuriraj;
+    @FXML private Button btnObrisi;
+    @FXML private Button btnOcisti;
+    @FXML private Button btnUkloniNotu;
 
     private final ParfemRepositoryImpl parfemRepo = new ParfemRepositoryImpl();
     private final BrendRepositoryImpl brendRepo = new BrendRepositoryImpl();
     private final ParfumerRepositoryImpl parfumerRepo = new ParfumerRepositoryImpl();
     private final KategorijaRepositoryImpl kategorijaRepo = new KategorijaRepositoryImpl();
     private final MirisNotaRepositoryImpl notaRepo = new MirisNotaRepositoryImpl();
-
-    private final hr.algebra.utils.ActionLogger logger =
-            hr.algebra.utils.ActionLogger.getInstance();
+    private final ActionLogger logger = ActionLogger.getInstance();
 
     private ObservableList<Parfem> parfemi;
+    private List<Parfem> sviParfemi;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -58,37 +62,37 @@ public class ParfemController implements Initializable {
         napuniComboBoxeve();
         postaviOdabirParfema();
         postaviDragAndDrop();
+        postaviPravaKorisnika();
         ucitajPodatkeUThreadu();
     }
 
-    private void ucitajPodatkeUThreadu() {
-        lblStatus.setStyle("-fx-text-fill: orange;");
-        lblStatus.setText("Ucitavanje podataka...");
-
-        javafx.concurrent.Task<List<Parfem>> task =
-                new javafx.concurrent.Task<>() {
-                    @Override
-                    protected List<Parfem> call() {
-                        return parfemRepo.findAll();
-                    }
-                };
-
-        task.setOnSucceeded(event -> {
-            sviParfemi = task.getValue();
-            parfemi = FXCollections.observableArrayList(sviParfemi);
-            tblParfemi.setItems(parfemi);
-            lblStatus.setStyle("-fx-text-fill: green;");
-            lblStatus.setText("Podaci ucitani: " + sviParfemi.size() + " parfema");
-        });
-
-        task.setOnFailed(event -> {
-            lblStatus.setStyle("-fx-text-fill: red;");
-            lblStatus.setText("Greska pri ucitavanju podataka!");
-        });
-
-        Thread thread = new Thread(task);
-        thread.setDaemon(true);
-        thread.start();
+    private void postaviPravaKorisnika() {
+        var korisnik = SceneManager.getInstance().getTrenutniKorisnik();
+        if (korisnik != null && korisnik.getUloga() == Uloga.KORISNIK) {
+            btnDodaj.setVisible(false);
+            btnDodaj.setManaged(false);
+            btnAzuriraj.setVisible(false);
+            btnAzuriraj.setManaged(false);
+            btnObrisi.setVisible(false);
+            btnObrisi.setManaged(false);
+            btnOcisti.setVisible(false);
+            btnOcisti.setManaged(false);
+            btnUkloniNotu.setVisible(false);
+            btnUkloniNotu.setManaged(false);
+            txtNaziv.setEditable(false);
+            txtGodina.setEditable(false);
+            txtTrajnost.setEditable(false);
+            txtFotoPath.setEditable(false);
+            cmbKoncentracija.setDisable(true);
+            cmbBrend.setDisable(true);
+            cmbParfumer.setDisable(true);
+            cmbKategorija.setDisable(true);
+            lstSveNote.setDisable(true);
+            lstNoteParfema.setMouseTransparent(true);
+            lstSveNote.setOnDragDetected(null);
+            lstNoteParfema.setOnDragOver(null);
+            lstNoteParfema.setOnDragDropped(null);
+        }
     }
 
     private void postaviKolumne() {
@@ -136,9 +140,11 @@ public class ParfemController implements Initializable {
                 .addListener((obs, old, selected) -> {
                     if (selected != null) {
                         txtNaziv.setText(selected.getNaziv());
-                        txtGodina.setText(String.valueOf(selected.getGodinaLansiranja()));
+                        txtGodina.setText(selected.getGodinaLansiranja() != null ?
+                                String.valueOf(selected.getGodinaLansiranja()) : "");
                         cmbKoncentracija.setValue(selected.getKoncentracija());
-                        txtTrajnost.setText(String.valueOf(selected.getTrajnostSati()));
+                        txtTrajnost.setText(selected.getTrajnostSati() != null ?
+                                String.valueOf(selected.getTrajnostSati()) : "");
                         cmbBrend.setValue(selected.getBrend());
                         cmbParfumer.setValue(selected.getParfumer());
                         cmbKategorija.setValue(selected.getKategorija());
@@ -151,7 +157,6 @@ public class ParfemController implements Initializable {
     }
 
     private void postaviDragAndDrop() {
-        // Drag - iz lstSveNote
         lstSveNote.setOnDragDetected(event -> {
             MirisNota selected = lstSveNote.getSelectionModel().getSelectedItem();
             if (selected != null) {
@@ -163,11 +168,9 @@ public class ParfemController implements Initializable {
                 content.putString(String.valueOf(selected.getId()));
                 db.setContent(content);
                 event.consume();
-
             }
         });
 
-        // Drop - na lstNoteParfema
         lstNoteParfema.setOnDragOver(event -> {
             if (event.getGestureSource() == lstSveNote &&
                     event.getDragboard().hasString()) {
@@ -187,12 +190,11 @@ public class ParfemController implements Initializable {
             String notaIdStr = event.getDragboard().getString();
             Integer notaId = Integer.parseInt(notaIdStr);
             parfemRepo.dodajNotuParfemu(selectedParfem.getId(), notaId);
+            logger.log("korisnik", "DRAG_DROP_NOTA",
+                    "Dodana nota ID: " + notaId + " parfemu ID: " + selectedParfem.getId());
             lblStatus.setStyle("-fx-text-fill: green;");
             lblStatus.setText("Mirisna nota dodana parfemu!");
-
-            logger.log("korisnik", "DRAG_DROP_NOTA", "Dodana nota ID: " + notaId + " parfemu ID: " + selectedParfem.getId());
-
-            osvjeziTableView();
+            osvjeziTablicuDirektno();
             parfemRepo.findById(selectedParfem.getId()).ifPresent(p ->
                     lstNoteParfema.setItems(FXCollections.observableArrayList(p.getNote()))
             );
@@ -221,13 +223,11 @@ public class ParfemController implements Initializable {
                 cmbKategorija.getValue()
         );
         parfemRepo.save(parfem);
-
         logger.log("korisnik", "DODAJ_PARFEM", "Dodan parfem: " + parfem.getNaziv());
-
         lblStatus.setStyle("-fx-text-fill: green;");
         lblStatus.setText("Parfem dodan uspjesno!");
         handleOcisti();
-        osvjeziTableView();
+        osvjeziTablicuDirektno();
     }
 
     @FXML
@@ -251,13 +251,11 @@ public class ParfemController implements Initializable {
         selected.setParfumer(cmbParfumer.getValue());
         selected.setKategorija(cmbKategorija.getValue());
         parfemRepo.update(selected);
-
         logger.log("korisnik", "AZURIRAJ_PARFEM", "Azuriran parfem: " + selected.getNaziv());
-
         lblStatus.setStyle("-fx-text-fill: green;");
         lblStatus.setText("Parfem azuriran uspjesno!");
         handleOcisti();
-        osvjeziTableView();
+        osvjeziTablicuDirektno();
     }
 
     @FXML
@@ -274,13 +272,12 @@ public class ParfemController implements Initializable {
         alert.showAndWait().ifPresent(btn -> {
             if (btn == ButtonType.OK) {
                 parfemRepo.delete(selected.getId());
-
-                logger.log("korisnik", "OBRISI_PARFEM", "Obrisan parfem: " + selected.getNaziv());
-
+                logger.log("korisnik", "OBRISI_PARFEM",
+                        "Obrisan parfem: " + selected.getNaziv());
                 lblStatus.setStyle("-fx-text-fill: green;");
                 lblStatus.setText("Parfem obrisan!");
                 handleOcisti();
-                osvjeziTableView();
+                osvjeziTablicuDirektno();
             }
         });
     }
@@ -304,8 +301,8 @@ public class ParfemController implements Initializable {
 
     @FXML
     public void handleXmlExport() {
-        List<Parfem> sviParfemi = parfemRepo.findAll();
-        if (sviParfemi.isEmpty()) {
+        List<Parfem> sviParfemiExport = parfemRepo.findAll();
+        if (sviParfemiExport.isEmpty()) {
             lblStatus.setStyle("-fx-text-fill: red;");
             lblStatus.setText("Nema parfema za export!");
             return;
@@ -322,64 +319,21 @@ public class ParfemController implements Initializable {
         java.io.File file = fileChooser.showSaveDialog(stage);
 
         if (file != null) {
-            hr.algebra.utils.XmlExportUtil.exportParfemi(sviParfemi, file.getAbsolutePath());
+            hr.algebra.utils.XmlExportUtil.exportParfemi(
+                    sviParfemiExport, file.getAbsolutePath()
+            );
+            logger.log("korisnik", "XML_EXPORT",
+                    "Exportirani parfemi u: " + file.getAbsolutePath());
             lblStatus.setStyle("-fx-text-fill: green;");
             lblStatus.setText("XML export uspjesan: " + file.getAbsolutePath());
-
-            logger.log("korisnik", "XML_EXPORT", "Exportirani parfemi u: " + file.getAbsolutePath());
-
         }
-    }
-
-    @FXML
-    public void handleOcisti() {
-        txtNaziv.clear();
-        txtGodina.clear();
-        cmbKoncentracija.setValue(null);
-        txtTrajnost.clear();
-        cmbBrend.setValue(null);
-        cmbParfumer.setValue(null);
-        cmbKategorija.setValue(null);
-        txtFotoPath.clear();
-        lstNoteParfema.getItems().clear();
-        tblParfemi.getSelectionModel().clearSelection();
-    }
-
-    private void osvjeziTableView() {
-        lblStatus.setStyle("-fx-text-fill: orange;");
-        lblStatus.setText("Osvjezavanje...");
-
-        javafx.concurrent.Task<List<Parfem>> task =
-                new javafx.concurrent.Task<>() {
-                    @Override
-                    protected List<Parfem> call() {
-                        return parfemRepo.findAll();
-                    }
-                };
-
-        task.setOnSucceeded(event -> {
-            sviParfemi = task.getValue();
-            parfemi = FXCollections.observableArrayList(sviParfemi);
-            tblParfemi.setItems(parfemi);
-            lblStatus.setStyle("-fx-text-fill: green;");
-            lblStatus.setText("Osvjezeno: " + sviParfemi.size() + " parfema");
-        });
-
-        task.setOnFailed(event -> {
-            lblStatus.setStyle("-fx-text-fill: red;");
-            lblStatus.setText("Greska pri osvjezavanju!");
-        });
-
-        Thread thread = new Thread(task);
-        thread.setDaemon(true);
-        thread.start();
     }
 
     @FXML
     public void handlePretraga() {
         String upit = txtPretraga.getText().trim().toLowerCase();
         if (upit.isEmpty()) {
-            osvjeziTableView();
+            osvjeziTablicuDirektno();
             return;
         }
 
@@ -403,9 +357,58 @@ public class ParfemController implements Initializable {
     @FXML
     public void handlePrikaziSve() {
         txtPretraga.clear();
-        osvjeziTableView();
-        lblStatus.setStyle("-fx-text-fill: green;");
-        lblStatus.setText("Prikaz svih parfema: " + sviParfemi.size());
+        osvjeziTablicuDirektno();
     }
 
+    @FXML
+    public void handleOcisti() {
+        txtNaziv.clear();
+        txtGodina.clear();
+        cmbKoncentracija.setValue(null);
+        txtTrajnost.clear();
+        cmbBrend.setValue(null);
+        cmbParfumer.setValue(null);
+        cmbKategorija.setValue(null);
+        txtFotoPath.clear();
+        lstNoteParfema.getItems().clear();
+        tblParfemi.getSelectionModel().clearSelection();
+    }
+
+    private void osvjeziTablicuDirektno() {
+        sviParfemi = parfemRepo.findAll();
+        parfemi = FXCollections.observableArrayList(sviParfemi);
+        tblParfemi.setItems(null);
+        tblParfemi.setItems(parfemi);
+        tblParfemi.refresh();
+    }
+
+    private void ucitajPodatkeUThreadu() {
+        lblStatus.setStyle("-fx-text-fill: orange;");
+        lblStatus.setText("Ucitavanje podataka...");
+
+        javafx.concurrent.Task<List<Parfem>> task =
+                new javafx.concurrent.Task<>() {
+                    @Override
+                    protected List<Parfem> call() {
+                        return parfemRepo.findAll();
+                    }
+                };
+
+        task.setOnSucceeded(event -> {
+            sviParfemi = task.getValue();
+            parfemi = FXCollections.observableArrayList(sviParfemi);
+            tblParfemi.setItems(parfemi);
+            lblStatus.setStyle("-fx-text-fill: green;");
+            lblStatus.setText("Podaci ucitani: " + sviParfemi.size() + " parfema");
+        });
+
+        task.setOnFailed(event -> {
+            lblStatus.setStyle("-fx-text-fill: red;");
+            lblStatus.setText("Greska pri ucitavanju podataka!");
+        });
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+    }
 }

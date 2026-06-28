@@ -2,6 +2,9 @@ package hr.algebra.controller;
 
 import hr.algebra.dao.impl.ParfumerRepositoryImpl;
 import hr.algebra.model.Parfumer;
+import hr.algebra.model.enums.Uloga;
+import hr.algebra.utils.ActionLogger;
+import hr.algebra.utils.SceneManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -25,13 +28,15 @@ public class ParfumerController implements Initializable {
     @FXML private TableColumn<Parfumer, String> colBiografija;
     @FXML private TableColumn<Parfumer, String> colFoto;
     @FXML private Label lblStatus;
+    @FXML private Button btnDodaj;
+    @FXML private Button btnAzuriraj;
+    @FXML private Button btnObrisi;
+    @FXML private Button btnOcisti;
 
     private final ParfumerRepositoryImpl parfumerRepo =
             new ParfumerRepositoryImpl();
+    private final ActionLogger logger = ActionLogger.getInstance();
     private ObservableList<Parfumer> parfumeri;
-
-    private final hr.algebra.utils.ActionLogger logger =
-            hr.algebra.utils.ActionLogger.getInstance();
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -51,7 +56,26 @@ public class ParfumerController implements Initializable {
                     }
                 });
 
+        postaviPravaKorisnika();
         osvjeziTableView();
+    }
+
+    private void postaviPravaKorisnika() {
+        var korisnik = SceneManager.getInstance().getTrenutniKorisnik();
+        if (korisnik != null && korisnik.getUloga() == Uloga.KORISNIK) {
+            btnDodaj.setVisible(false);
+            btnDodaj.setManaged(false);
+            btnAzuriraj.setVisible(false);
+            btnAzuriraj.setManaged(false);
+            btnObrisi.setVisible(false);
+            btnObrisi.setManaged(false);
+            btnOcisti.setVisible(false);
+            btnOcisti.setManaged(false);
+            txtIme.setEditable(false);
+            txtPrezime.setEditable(false);
+            txtBiografija.setEditable(false);
+            txtFotografijaPath.setEditable(false);
+        }
     }
 
     @FXML
@@ -70,13 +94,12 @@ public class ParfumerController implements Initializable {
                 txtFotografijaPath.getText().trim()
         );
         parfumerRepo.save(parfumer);
-
-        logger.log("korisnik", "DODAJ_PARFUMERA", "Dodan parfumer: " + parfumer.toString());
-
+        logger.log("korisnik", "DODAJ_PARFUMERA",
+                "Dodan parfumer: " + parfumer.toString());
         lblStatus.setStyle("-fx-text-fill: green;");
         lblStatus.setText("Parfumer dodan uspjesno!");
         handleOcisti();
-        osvjeziTableView();
+        osvjeziTablicuDirektno();
     }
 
     @FXML
@@ -92,13 +115,12 @@ public class ParfumerController implements Initializable {
         selected.setBiografija(txtBiografija.getText().trim());
         selected.setFotografijaPath(txtFotografijaPath.getText().trim());
         parfumerRepo.update(selected);
-
-        logger.log("korisnik", "AZURIRAJ_PARFUMERA", "Azuriran parfumer: " + selected.toString());
-
+        logger.log("korisnik", "AZURIRAJ_PARFUMERA",
+                "Azuriran parfumer: " + selected.toString());
         lblStatus.setStyle("-fx-text-fill: green;");
         lblStatus.setText("Parfumer azuriran uspjesno!");
         handleOcisti();
-        osvjeziTableView();
+        osvjeziTablicuDirektno();
     }
 
     @FXML
@@ -116,13 +138,12 @@ public class ParfumerController implements Initializable {
         alert.showAndWait().ifPresent(btn -> {
             if (btn == ButtonType.OK) {
                 parfumerRepo.delete(selected.getId());
-
-                logger.log("korisnik", "OBRISI_PARFUMERA", "Obrisan parfumer: " + selected.toString());
-
+                logger.log("korisnik", "OBRISI_PARFUMERA",
+                        "Obrisan parfumer: " + selected.toString());
                 lblStatus.setStyle("-fx-text-fill: green;");
                 lblStatus.setText("Parfumer obrisan!");
                 handleOcisti();
-                osvjeziTableView();
+                osvjeziTablicuDirektno();
             }
         });
     }
@@ -139,5 +160,12 @@ public class ParfumerController implements Initializable {
     private void osvjeziTableView() {
         parfumeri = FXCollections.observableArrayList(parfumerRepo.findAll());
         tblParfumeri.setItems(parfumeri);
+    }
+
+    private void osvjeziTablicuDirektno() {
+        parfumeri = FXCollections.observableArrayList(parfumerRepo.findAll());
+        tblParfumeri.setItems(null);
+        tblParfumeri.setItems(parfumeri);
+        tblParfumeri.refresh();
     }
 }
