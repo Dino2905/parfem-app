@@ -55,7 +55,7 @@ public class ParfemUtils {
         return parfemi.stream()
                 .filter(predicate)
                 .sorted()
-                .collect(Collectors.toList());
+                .toList();
     }
 
     // Grupiraj parfeme po brendu
@@ -84,7 +84,7 @@ public class ParfemUtils {
                 .flatMap(p -> p.getNote().stream())
                 .distinct()
                 .sorted()
-                .collect(Collectors.toList());
+                .toList();
     }
 
     // Pronadi najstariji parfem
@@ -117,7 +117,7 @@ public class ParfemUtils {
                 .map(Parfem::getNaziv)
                 .distinct()
                 .sorted()
-                .collect(Collectors.toList());
+                .toList();
     }
 
     // Prosjecna trajnost parfema
@@ -134,6 +134,6 @@ public class ParfemUtils {
         return parfemi.stream()
                 .skip((long) stranica * velicina)
                 .limit(velicina)
-                .collect(Collectors.toList());
+                .toList();
     }
 }

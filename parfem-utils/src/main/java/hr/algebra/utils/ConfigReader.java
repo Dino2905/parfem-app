@@ -21,6 +21,7 @@ public class ConfigReader {
         try {
             InputStream is = getClass().getResourceAsStream("/config.xml");
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
             DocumentBuilder builder = factory.newDocumentBuilder();
             Document doc = builder.parse(is);
             doc.getDocumentElement().normalize();

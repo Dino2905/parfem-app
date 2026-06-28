@@ -28,6 +28,9 @@ public class ActionLogger {
         try {
             File file = new File(LOG_PATH);
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+
+            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+
             DocumentBuilder builder = factory.newDocumentBuilder();
 
             if (file.exists()) {
@@ -56,7 +59,7 @@ public class ActionLogger {
 
             Element vrijemeEl = doc.createElement("vrijeme");
             vrijemeEl.setTextContent(
-                    LocalDateTime.now().format(FORMATTER)
+                    LocalDateTime.now(java.time.ZoneId.of("Europe/Zagreb")).format(FORMATTER)
             );
 
             Element korisnikEl = doc.createElement("korisnik");
@@ -82,8 +85,12 @@ public class ActionLogger {
 
     private void spremiLog() {
         try {
-            Transformer transformer = TransformerFactory.newInstance()
-                    .newTransformer();
+
+            TransformerFactory transformerFactory = TransformerFactory.newInstance();
+            transformerFactory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_DTD, "");
+            transformerFactory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+            Transformer transformer = transformerFactory.newTransformer();
+
             transformer.setOutputProperty(OutputKeys.INDENT, "yes");
             transformer.setOutputProperty(
                     "{http://xml.apache.org/xslt}indent-amount", "4"

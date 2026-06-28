@@ -20,7 +20,7 @@ public class AdminController {
     private final BrendRepositoryImpl brendRepo = new BrendRepositoryImpl();
     private final KategorijaRepositoryImpl kategorijaRepo = new KategorijaRepositoryImpl();
     private final MirisNotaRepositoryImpl notaRepo = new MirisNotaRepositoryImpl();
-    private final ParfumerRepositoryImpl parfumerRepo = new ParfumerRepositoryImpl();
+
 
     @FXML
     public void handleObrisiSve() {
@@ -31,11 +31,10 @@ public class AdminController {
 
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
-            try {
-                java.sql.Connection conn =
-                        hr.algebra.dao.DatabaseConnection.getInstance().getConnection();
-                java.sql.CallableStatement cs =
-                        conn.prepareCall("CALL obrisi_sve_podatke()");
+            try (java.sql.CallableStatement cs =
+                         hr.algebra.dao.DatabaseConnection.getInstance()
+                                 .getConnection()
+                                 .prepareCall("CALL obrisi_sve_podatke()")) {
                 cs.execute();
                 logger.log("admin", "OBRISI_SVE", "Obrisani svi podaci iz baze");
                 lblStatus.setStyle("-fx-text-fill: green;");
